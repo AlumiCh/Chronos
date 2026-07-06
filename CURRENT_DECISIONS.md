@@ -25,9 +25,17 @@ export RMBENCH_ROOT=$CHRONOS_REPO_ROOT/RMBench
 export CHRONOS_REPRO_ROOT=$CHRONOS_REPO_ROOT/repro/chronos_rmb
 export CHRONOS_DATA_ROOT=$RMBENCH_ROOT/data/data
 export CHRONOS_OUTPUT_ROOT=$CHRONOS_REPRO_ROOT/outputs
+export CHRONOS_SCALER_PATH=$CHRONOS_OUTPUT_ROOT/scalers/scaler_cover_blocks_ee_3d.pth
 ```
 
-`CHRONOS_DATA_ROOT` 已由本地 HDF5 路径确认：`$CHRONOS_DATA_ROOT/cover_blocks/demo_clean/data/episode0.hdf5` 可打开。当前下载结果还不是 `train/` / `test/` split，split 整理属于 Phase 2。
+`CHRONOS_DATA_ROOT` 已由本地 HDF5 路径确认：`$CHRONOS_DATA_ROOT/cover_blocks/demo_clean/data/episode0.hdf5` 可打开。Phase 2 已将当前本地 50 个 HDF5 通过相对 symlink 整理为 smoke split：
+
+- `$CHRONOS_DATA_ROOT/cover_blocks/demo_clean/data/train/episode0.hdf5` 到 `episode39.hdf5`
+- `$CHRONOS_DATA_ROOT/cover_blocks/demo_clean/data/test/episode40.hdf5` 到 `episode49.hdf5`
+
+注意：上游 `README.md` 示例写的是 55 条演示、`50 train / 5 test`；2026-07-06 通过 Hugging Face API 核对官方 `TianxingChen/RMBench` dataset 的 `data/cover_blocks/demo_clean/data` 路径，当前只公开 `episode0.hdf5` 到 `episode49.hdf5` 共 50 个文件，直接请求 `episode50.hdf5` 返回 404。因此这里是基于当前公开数据的本地 smoke split，不是论文正式 55 条 split。
+
+Phase 2 scaler 已生成到 `$CHRONOS_SCALER_PATH`，并已在 `Chronos` conda 环境中完成 Dataset/scaler smoke。当前本地 HDF5 的 `pointcloud` 字段全为空 `[L, 0]`，官方 Dataset 可输出 `obs/actions/point_cloud` shape，但官方 collate 期望 `[L, N, 6]` 点云；进入训练烟测前必须先处理这个 schema 差异。
 
 ## 运行策略
 

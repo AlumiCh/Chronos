@@ -34,15 +34,17 @@
 | P3-T2 | 跑 1 epoch / 小 batch 训练烟测 | P3-T1 | `repro/chronos_rmb/outputs/` 下 checkpoint/log | 能打印 train/val loss，并生成 `last.ckpt` 或明确失败原因 | |
 | P3-T3 | 验证本地 checkpoint 可加载 | P3-T2 | `repro/chronos_rmb/reports/train_smoke.md` | checkpoint 路径、模型加载入口、关键配置来源明确 | |
 
+进入 Phase 3 前应先处理 Phase 2 暴露的前置风险：当前公开的 50 个 HDF5 的 `pointcloud` 均为空 `[L, 0]`，官方 collate 期待 `[L, N, 6]`。`Chronos` conda 环境已补齐 Phase 2 Dataset import 所需的 `scipy` 和 headless `cv2`。
+
 ## Phase 2：RMBench 数据 split 和 scaler 就绪
 
 目标：确认 `cover_blocks demo_clean` 数据可被当前 Chronos Dataset 消费，并生成或定位训练所需 scaler。
 
 | 任务编号 | 工作内容 | 依赖关系 | 交付文件 | 验收标准 | 是否完成 |
 |---|---|---|---|---|---|
-| P2-T1 | 校验并整理下载数据 split | P1-T4 | `repro/chronos_rmb/data_manifest.md` | `train/*.hdf5` 和 `test/*.hdf5` 数量、字段、路径明确 | |
-| P2-T2 | 检查 Dataset 读取字段和 shape | P2-T1 | `repro/chronos_rmb/reports/data_smoke.md` | Dataset 能找到 train HDF5，并输出 obs/action/pointcloud shape 或明确 schema 差异 | |
-| P2-T3 | 生成或定位 `cover_blocks demo_clean` scaler | P2-T2 | `scaler_cover_blocks_ee_3d.pth` 或 overlay scaler 输出 | scaler 与当前数据字段兼容，训练配置能引用该路径 | |
+| P2-T1 | 校验并整理下载数据 split | P1-T4 | `repro/chronos_rmb/data_manifest.md` | `train/*.hdf5` 和 `test/*.hdf5` 数量、字段、路径明确 | 2026-07-06 完成 |
+| P2-T2 | 检查 Dataset 读取字段和 shape | P2-T1 | `repro/chronos_rmb/reports/data_smoke.md` | Dataset 能找到 train HDF5，并输出 obs/action/pointcloud shape 或明确 schema 差异 | 2026-07-06 完成 |
+| P2-T3 | 生成或定位 `cover_blocks demo_clean` scaler | P2-T2 | `scaler_cover_blocks_ee_3d.pth` 或 overlay scaler 输出 | scaler 与当前数据字段兼容，训练配置能引用该路径 | 2026-07-06 完成 |
 
 ## Phase 1：环境、assets 和数据获取
 

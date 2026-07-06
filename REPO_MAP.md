@@ -40,6 +40,10 @@
 | `repro/chronos_rmb/env_check.md` | current | evidence | yes | 2026-07-06 | Phase 1 T1 环境与 CUDA/Mamba 验证证据 |
 | `repro/chronos_rmb/reports/download_plan.md` | current | evidence | yes | 2026-07-06 | Phase 1 T2 官方下载入口和本地路径计划 |
 | `repro/chronos_rmb/reports/assets_data_fetch.md` | current | evidence | yes | 2026-07-06 | Phase 1 T3/T4 assets 和 HDF5 获取状态 |
+| `repro/chronos_rmb/scripts/prepare_phase2_data.py` | current | local_overlay | yes | 2026-07-06 | Phase 2 split、Dataset smoke 和 scaler 生成脚本 |
+| `repro/chronos_rmb/configs/phase2_data_paths.env` | current | local_overlay | yes | 2026-07-06 | Phase 2 train/test/scaler 本地路径 |
+| `repro/chronos_rmb/data_manifest.md` | current | evidence | yes | 2026-07-06 | Phase 2 HDF5 split、字段和路径 manifest |
+| `repro/chronos_rmb/reports/data_smoke.md` | current | evidence | yes | 2026-07-06 | Phase 2 Dataset shape、点云 schema 差异和 scaler 证据 |
 
 ## 目录结构概览
 

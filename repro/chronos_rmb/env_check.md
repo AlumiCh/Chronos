@@ -168,3 +168,33 @@ curl -fL --retry 5 --retry-all-errors --connect-timeout 20 -o /tmp/mamba_ssm-2.2
 ## 当前结论
 
 `P1-T1` 已完成：`torch.cuda.is_available()`、`causal_conv1d`、`mamba_ssm` 均在 `Chronos` 环境中真实验证通过。
+
+## Phase 2 依赖补充
+
+补充日期：2026-07-06
+
+为在 `Chronos` 环境中直接运行官方 `PointCloudTrajectoryDataset`，已补充：
+
+```bash
+conda run -n Chronos python -m pip install scipy
+conda run -n Chronos python -m pip install opencv-python-headless
+```
+
+安装后验证：
+
+```bash
+conda run -n Chronos env PYTHONNOUSERSITE=1 python -m pip check
+```
+
+结果：
+
+```text
+No broken requirements found.
+```
+
+当前已验证版本：
+
+```text
+scipy==1.15.3
+opencv-python-headless==5.0.0.93
+```
