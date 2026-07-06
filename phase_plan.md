@@ -52,8 +52,8 @@
 |---|---|---|---|---|---|
 | P1-T1 | 建立 Chronos 环境并验证 CUDA/Mamba | P0-T2 | `repro/chronos_rmb/env_check.md` | `torch.cuda.is_available()`、`mamba_ssm`、`causal_conv1d` 可导入 | 2026-07-06 完成 |
 | P1-T2 | 确认官方下载入口和本地目标路径 | P1-T1 | `repro/chronos_rmb/reports/download_plan.md` | assets、data、output 的实际路径和 env var 来源明确 | 2026-07-06 完成 |
-| P1-T3 | 下载或定位 RMBench assets | P1-T2 | 本地 `RMBench/assets/` 或外部 assets 路径记录 | `aloha-agilex` 等 eval 所需 assets 可找到 | |
-| P1-T4 | 下载或定位 `cover_blocks demo_clean` HDF5 数据 | P1-T2 | 本地 `RMBench/data/` 或 `CHRONOS_DATA_ROOT` 记录 | `cover_blocks/demo_clean` HDF5 可找到，路径不靠 README 猜测 | |
+| P1-T3 | 下载或定位 RMBench assets | P1-T2 | 本地 `RMBench/assets/` 或外部 assets 路径记录 | `aloha-agilex` 等 eval 所需 assets 可找到 | 2026-07-06 完成 |
+| P1-T4 | 下载或定位 `cover_blocks demo_clean` HDF5 数据 | P1-T2 | 本地 `RMBench/data/` 或 `CHRONOS_DATA_ROOT` 记录 | `cover_blocks/demo_clean` HDF5 可找到，路径不靠 README 猜测 | 2026-07-06 完成 |
 
 ## Phase 0：仓库治理、overlay 和 Agent 工作流
 

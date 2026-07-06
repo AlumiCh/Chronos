@@ -23,11 +23,11 @@
 export CHRONOS_REPO_ROOT=/home/cuhk/Documents/LvChen/Chronos
 export RMBENCH_ROOT=$CHRONOS_REPO_ROOT/RMBench
 export CHRONOS_REPRO_ROOT=$CHRONOS_REPO_ROOT/repro/chronos_rmb
-export CHRONOS_DATA_ROOT=<下载后的 RMBench 数据根目录>
+export CHRONOS_DATA_ROOT=$RMBENCH_ROOT/data/data
 export CHRONOS_OUTPUT_ROOT=$CHRONOS_REPRO_ROOT/outputs
 ```
 
-`CHRONOS_DATA_ROOT` 需要在下载数据后用实际路径确认，不能凭 README 推断。
+`CHRONOS_DATA_ROOT` 已由本地 HDF5 路径确认：`$CHRONOS_DATA_ROOT/cover_blocks/demo_clean/data/episode0.hdf5` 可打开。当前下载结果还不是 `train/` / `test/` split，split 整理属于 Phase 2。
 
 ## 运行策略
 

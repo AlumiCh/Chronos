@@ -16,7 +16,7 @@
 | `RMBENCH_ROOT` | `/home/cuhk/Documents/LvChen/Chronos/RMBench` | `CURRENT_DECISIONS.md` 默认路径策略 |
 | `CHRONOS_REPRO_ROOT` | `/home/cuhk/Documents/LvChen/Chronos/repro/chronos_rmb` | `CURRENT_DECISIONS.md` 默认路径策略 |
 | `CHRONOS_OUTPUT_ROOT` | `/home/cuhk/Documents/LvChen/Chronos/repro/chronos_rmb/outputs` | overlay 输出根目录，已由 `repro/chronos_rmb/.gitignore` 忽略 |
-| `CHRONOS_DATA_ROOT` | 下载后再确认 | 不能凭 README 推断，需在 `P1-T4` 用实际 HDF5 位置确认 |
+| `CHRONOS_DATA_ROOT` | `/home/cuhk/Documents/LvChen/Chronos/RMBench/data/data` | `P1-T4` 通过实际 HDF5 路径确认 |
 
 建议 shell 初始化：
 
@@ -24,10 +24,15 @@
 export CHRONOS_REPO_ROOT=/home/cuhk/Documents/LvChen/Chronos
 export RMBENCH_ROOT=$CHRONOS_REPO_ROOT/RMBench
 export CHRONOS_REPRO_ROOT=$CHRONOS_REPO_ROOT/repro/chronos_rmb
+export CHRONOS_DATA_ROOT=$RMBENCH_ROOT/data/data
 export CHRONOS_OUTPUT_ROOT=$CHRONOS_REPRO_ROOT/outputs
 ```
 
-`CHRONOS_DATA_ROOT` 在 `P1-T4` 完成后再设置为实际含 `cover_blocks/demo_clean` HDF5 split 的目录。
+`CHRONOS_DATA_ROOT` 已确认指向包含 `cover_blocks/demo_clean` 的下载根目录。当前数据落盘路径为：
+
+```text
+$CHRONOS_DATA_ROOT/cover_blocks/demo_clean/data/episode*.hdf5
+```
 
 ## 官方下载入口
 
@@ -62,11 +67,10 @@ python ./script/update_embodiment_config_path.py
 /home/cuhk/Documents/LvChen/Chronos/RMBench/assets
 ```
 
-后续 `P1-T3` 验证重点：
+`P1-T3` 验证结果：
 
-- `RMBench/assets/embodiments/**`
-- `RMBench/assets/objects/**`
-- eval 需要的 `aloha-agilex` 等 embodiment/object assets 是否可找到
+- `RMBench/assets/embodiments/aloha-agilex/` 存在，文件数 84。
+- `RMBench/assets/objects/003_cover/` 存在，文件数 3。
 
 ### RMBench demo_clean data
 
@@ -100,11 +104,10 @@ cd ..
 
 注意：下载脚本在 `RMBench/data` 内运行，但 Hugging Face pattern 包含 `data/*/demo_clean/**` 前缀；实际落盘后需在 `P1-T4` 用文件系统验证具体路径，不能提前假定一定是 `RMBench/data/cover_blocks/demo_clean` 或 `RMBench/data/data/cover_blocks/demo_clean`。
 
-后续 `P1-T4` 验证重点：
+`P1-T4` 验证结果：
 
-- `cover_blocks/demo_clean/train/*.hdf5`
-- `cover_blocks/demo_clean/test/*.hdf5`
-- 若下载结果未预先 split，则按官方 README 的 50 train / 5 test 结构整理，并记录实际文件数。
+- `RMBench/data/data/cover_blocks/demo_clean/data/*.hdf5` 存在，文件数 50。
+- 当前下载结果没有 `train/` / `test/` split；split 整理属于 Phase 2 的 `P2-T1`。
 
 ## 输出路径
 
@@ -126,8 +129,8 @@ repro/chronos_rmb/.gitignore: /outputs/
 
 - assets/data 下载入口已从官方 README 和脚本静态确认。
 - 本地目标根目录和 env var 来源已明确。
-- 未下载 assets。
-- 未下载或定位 `cover_blocks demo_clean` HDF5。
-- `CHRONOS_DATA_ROOT` 仍等待 `P1-T4` 用实际 HDF5 路径确认。
+- assets 已下载并定位到 `RMBench/assets/embodiments/aloha-agilex/` 和 `RMBench/assets/objects/003_cover/`。
+- `cover_blocks demo_clean` HDF5 已下载并定位到 `RMBench/data/data/cover_blocks/demo_clean/data/`。
+- `CHRONOS_DATA_ROOT=/home/cuhk/Documents/LvChen/Chronos/RMBench/data/data` 已确认。
 
-`P1-T2` 已完成：官方下载入口、assets/data/output 的本地目标路径和 env var 来源已经明确。实际 assets/data 下载仍属于后续 `P1-T3`、`P1-T4`。
+`P1-T2`、`P1-T3`、`P1-T4` 已完成。Phase 2 仍需整理 `train/` / `test/` split 并验证 Dataset 读取。
