@@ -37,6 +37,8 @@
 | `RMBench/script/*` | current | upstream_reference | no | 2026-07-06 | 官方安装、下载、采集、评估入口，只读 |
 | `RMBench/envs/*` | current | upstream_reference | no | 2026-07-06 | RMBench 仿真环境，只读 |
 | `repro/chronos_rmb/` | current | local_overlay | yes | 2026-07-06 | 本地复现配置、wrapper、报告和可写工作区 |
+| `repro/chronos_rmb/env_check.md` | current | evidence | yes | 2026-07-06 | Phase 1 T1 环境与 CUDA/Mamba 验证证据 |
+| `repro/chronos_rmb/reports/download_plan.md` | current | evidence | yes | 2026-07-06 | Phase 1 T2 官方下载入口和本地路径计划 |
 
 ## 目录结构概览
 
