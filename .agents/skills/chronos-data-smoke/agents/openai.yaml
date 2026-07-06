@@ -1,0 +1,6 @@
+interface:
+  display_name: "Chronos Data Smoke"
+  short_description: "Checks RMBench data, assets, HDF5 splits, and scaler readiness for Chronos."
+  default_prompt: "Use the Chronos data smoke workflow for RMBench data and scaler checks."
+policy:
+  allow_implicit_invocation: true

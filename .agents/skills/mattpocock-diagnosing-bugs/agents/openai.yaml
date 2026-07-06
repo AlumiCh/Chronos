@@ -1,0 +1,6 @@
+interface:
+  display_name: "mattpocock Diagnosing Bugs Adapter"
+  short_description: "Tight feedback-loop debugging for Chronos reproduction failures."
+  default_prompt: "Build a minimal failing signal before fixing Chronos reproduction bugs."
+policy:
+  allow_implicit_invocation: true

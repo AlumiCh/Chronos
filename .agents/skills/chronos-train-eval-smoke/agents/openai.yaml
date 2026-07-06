@@ -1,0 +1,6 @@
+interface:
+  display_name: "Chronos Train/Eval Smoke"
+  short_description: "Runs and debugs small Chronos training and RMBench evaluation smoke checks."
+  default_prompt: "Use the Chronos train/eval smoke workflow for short verification commands."
+policy:
+  allow_implicit_invocation: true

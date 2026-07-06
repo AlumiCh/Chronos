@@ -1,0 +1,6 @@
+interface:
+  display_name: "Chronos Review Guard"
+  short_description: "Reviews Chronos reproduction changes for scope, evidence, and read-only boundary violations."
+  default_prompt: "Use the Chronos review guard checklist for local diffs and commit readiness."
+policy:
+  allow_implicit_invocation: true

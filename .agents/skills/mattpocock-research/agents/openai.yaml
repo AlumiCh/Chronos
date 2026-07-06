@@ -1,0 +1,6 @@
+interface:
+  display_name: "mattpocock Research Adapter"
+  short_description: "Primary-source research adapter for Chronos reproduction work."
+  default_prompt: "Use primary sources and cite external Chronos/RMBench research claims."
+policy:
+  allow_implicit_invocation: true

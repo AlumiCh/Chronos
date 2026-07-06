@@ -1,0 +1,6 @@
+interface:
+  display_name: "Chronos Repro Map"
+  short_description: "Routes Chronos reproduction facts through current repo docs and overlay boundaries."
+  default_prompt: "Use the Chronos repo map before changing reproduction plans, docs, or edit boundaries."
+policy:
+  allow_implicit_invocation: true

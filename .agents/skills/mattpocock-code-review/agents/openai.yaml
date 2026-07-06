@@ -1,0 +1,6 @@
+interface:
+  display_name: "mattpocock Code Review Adapter"
+  short_description: "Two-axis review adapter for Chronos reproduction diffs."
+  default_prompt: "Review Chronos reproduction changes against both standards and the requested spec."
+policy:
+  allow_implicit_invocation: true
