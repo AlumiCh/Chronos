@@ -1,21 +1,74 @@
 # Chronos 复现阶段计划
 
-本文档是当前仓库的复现任务状态来源。执行顺序为 Phase 0 -> Phase 7；展示顺序按阶段号从大到小排列，便于优先查看最终交付目标。
+本文档是当前仓库的复现任务状态来源。阶段代表一个可验收的小目标；阶段内任务代表完成该目标所需的可执行小步骤。一个较大的工作如果本身就是独立小目标，可以单独成为一个阶段，但该阶段内仍应拆成多个任务。阶段数量不固定，后续可按实际复现进展增删。
+
+执行顺序为 Phase 0 -> Phase 5；展示顺序按阶段号从大到小排列，便于优先查看最终交付目标。
+
+## Phase 5：复现记录和汇报交付
+
+目标：把 smoke 复现过程整理成可交接、可汇报、可追溯的材料。
 
 | 任务编号 | 工作内容 | 依赖关系 | 交付文件 | 验收标准 | 是否完成 |
 |---|---|---|---|---|---|
-| P7-T1 | 整理复现实验记录和学长汇报版本 | P6-T1 | `repro/chronos_rmb/reports/` | 有 commit、环境、数据、命令、loss、checkpoint、eval 结果和失败原因 | |
-| P6-T1 | 用本地 checkpoint 跑少量 RMBench eval 烟测 | P5-T1 | `repro/chronos_rmb/configs/deploy_policy.local.yml`、eval 日志 | 1-5 个 episode 可启动并写出 `_result.txt` 或明确失败原因 | |
-| P5-T1 | 跑 1 epoch / 小 batch 训练烟测 | P4-T1 | `repro/chronos_rmb/scripts/train_smoke.py`、checkpoint/log | 能打印 train/val loss，并生成 `last.ckpt` | |
-| P4-T1 | 生成 `cover_blocks demo_clean` scaler | P3-T1 | `scaler_cover_blocks_ee_3d.pth` 或 overlay 输出 | Dataset 找到 train HDF5，输出 obs/action/pointcloud shape | |
-| P3-T1 | 校验并整理下载数据 split | P2-T1 | `repro/chronos_rmb/data_manifest.md` | `train/*.hdf5` 和 `test/*.hdf5` 数量、字段、路径明确 | |
-| P2-T1 | 下载 RMBench assets/data | P1-T1 | 本地 `RMBench/assets/`、`RMBench/data/` | `aloha-agilex` assets 和 `cover_blocks/demo_clean` HDF5 可找到 | |
-| P1-T1 | 建立 Chronos 环境并验证 CUDA/Mamba | P0-T1 | `repro/chronos_rmb/env_check.md` | `torch.cuda.is_available()`、`mamba_ssm`、`causal_conv1d` 可导入 | |
-| P0-T2 | 安装项目级 Codex skills 和 mattpocock adapter 子集 | P0-T1 | `.agents/skills/` | 项目级 skills 可自动触发，覆盖 repo map、data smoke、train/eval smoke、review guard 和 mattpocock research/debug/review adapter | 2026-07-06 完成 |
-| P0-T1 | 建立仓库维护入口、只读边界和 overlay 约定 | 无 | `phase_plan.md`、`REPO_MAP.md`、`CURRENT_DECISIONS.md` | 人和 Agent 能明确当前主线、文档状态、可写/只读边界 | 2026-07-06 完成 |
+| P5-T1 | 汇总复现实验流水账和证据索引 | P4-T3 | `repro/chronos_rmb/reports/repro_record.md` | 有 commit、环境、数据、命令、loss、checkpoint、eval 结果和失败原因 | |
+| P5-T2 | 整理学长汇报版本 | P5-T1 | `repro/chronos_rmb/reports/supervisor_report.md` | 能说明已跑通内容、未跑通原因、风险和下一步 | |
+| P5-T3 | 回填最终阶段状态和有效决策 | P5-T2 | `phase_plan.md`、`CURRENT_DECISIONS.md`、`REPO_MAP.md` | 阶段状态、当前决策、仓库地图与实际证据一致 | |
+
+## Phase 4：本地 checkpoint 的 RMBench eval 烟测
+
+目标：用训练烟测产出的本地 checkpoint 启动少量 RMBench eval，并留下可诊断结果。
+
+| 任务编号 | 工作内容 | 依赖关系 | 交付文件 | 验收标准 | 是否完成 |
+|---|---|---|---|---|---|
+| P4-T1 | 准备 eval overlay 配置 | P3-T3 | `repro/chronos_rmb/configs/deploy_policy.local.yml` | checkpoint、data、output 路径明确，官方 `deploy_policy.yml` 未被修改 | |
+| P4-T2 | 跑 1-5 个 episode eval 烟测 | P4-T1 | eval 日志、`_result.txt` 或失败日志 | eval 可启动并写出结果，或明确卡在依赖、资产、路径、仿真哪一层 | |
+| P4-T3 | 记录 eval 烟测结论 | P4-T2 | `repro/chronos_rmb/reports/eval_smoke.md` | 有命令、环境、checkpoint、episode 数、输出路径和失败原因 | |
+
+## Phase 3：Chronos 短训练烟测
+
+目标：通过 overlay 跑通 1 epoch / 小 batch 训练，验证训练入口、loss、checkpoint 保存链路。
+
+| 任务编号 | 工作内容 | 依赖关系 | 交付文件 | 验收标准 | 是否完成 |
+|---|---|---|---|---|---|
+| P3-T1 | 准备训练 overlay wrapper 和最小配置 | P2-T3 | `repro/chronos_rmb/scripts/train_smoke.py`、overlay 配置 | 训练参数、数据路径、输出路径可由 overlay 控制，官方训练脚本未被修改 | |
+| P3-T2 | 跑 1 epoch / 小 batch 训练烟测 | P3-T1 | `repro/chronos_rmb/outputs/` 下 checkpoint/log | 能打印 train/val loss，并生成 `last.ckpt` 或明确失败原因 | |
+| P3-T3 | 验证本地 checkpoint 可加载 | P3-T2 | `repro/chronos_rmb/reports/train_smoke.md` | checkpoint 路径、模型加载入口、关键配置来源明确 | |
+
+## Phase 2：RMBench 数据 split 和 scaler 就绪
+
+目标：确认 `cover_blocks demo_clean` 数据可被当前 Chronos Dataset 消费，并生成或定位训练所需 scaler。
+
+| 任务编号 | 工作内容 | 依赖关系 | 交付文件 | 验收标准 | 是否完成 |
+|---|---|---|---|---|---|
+| P2-T1 | 校验并整理下载数据 split | P1-T4 | `repro/chronos_rmb/data_manifest.md` | `train/*.hdf5` 和 `test/*.hdf5` 数量、字段、路径明确 | |
+| P2-T2 | 检查 Dataset 读取字段和 shape | P2-T1 | `repro/chronos_rmb/reports/data_smoke.md` | Dataset 能找到 train HDF5，并输出 obs/action/pointcloud shape 或明确 schema 差异 | |
+| P2-T3 | 生成或定位 `cover_blocks demo_clean` scaler | P2-T2 | `scaler_cover_blocks_ee_3d.pth` 或 overlay scaler 输出 | scaler 与当前数据字段兼容，训练配置能引用该路径 | |
+
+## Phase 1：环境、assets 和数据获取
+
+目标：把运行 Chronos/RMBench smoke 所需的 Python/CUDA 依赖、assets、HDF5 数据放到可验证路径。
+
+| 任务编号 | 工作内容 | 依赖关系 | 交付文件 | 验收标准 | 是否完成 |
+|---|---|---|---|---|---|
+| P1-T1 | 建立 Chronos 环境并验证 CUDA/Mamba | P0-T2 | `repro/chronos_rmb/env_check.md` | `torch.cuda.is_available()`、`mamba_ssm`、`causal_conv1d` 可导入 | |
+| P1-T2 | 确认官方下载入口和本地目标路径 | P1-T1 | `repro/chronos_rmb/reports/download_plan.md` | assets、data、output 的实际路径和 env var 来源明确 | |
+| P1-T3 | 下载或定位 RMBench assets | P1-T2 | 本地 `RMBench/assets/` 或外部 assets 路径记录 | `aloha-agilex` 等 eval 所需 assets 可找到 | |
+| P1-T4 | 下载或定位 `cover_blocks demo_clean` HDF5 数据 | P1-T2 | 本地 `RMBench/data/` 或 `CHRONOS_DATA_ROOT` 记录 | `cover_blocks/demo_clean` HDF5 可找到，路径不靠 README 猜测 | |
+
+## Phase 0：仓库治理、overlay 和 Agent 工作流
+
+目标：建立本地复现工作的可写边界、事实来源、overlay 区域和项目级 Agent skills。
+
+| 任务编号 | 工作内容 | 依赖关系 | 交付文件 | 验收标准 | 是否完成 |
+|---|---|---|---|---|---|
+| P0-T1 | 建立仓库维护入口和当前决策文档 | 无 | `phase_plan.md`、`REPO_MAP.md`、`CURRENT_DECISIONS.md` | 人和 Agent 能明确当前主线、文档状态、可写/只读边界 | 2026-07-06 完成 |
+| P0-T2 | 建立本地复现 overlay 目录和输出忽略规则 | P0-T1 | `repro/chronos_rmb/`、本地 ignore 规则 | wrapper、配置、报告、输出路径分离；生成物不进入 Git | 2026-07-06 完成 |
+| P0-T3 | 安装项目级 Codex skills 和 mattpocock adapter 子集 | P0-T1 | `.agents/skills/` | 项目级 skills 可自动触发，覆盖 repo map、data smoke、train/eval smoke、review guard 和 mattpocock research/debug/review adapter | 2026-07-06 完成 |
 
 ## 更新规则
 
+- 阶段是小目标，不是任务容器编号；同一小目标下的若干小任务必须放在同一阶段。
+- 一个较大的任务如果需要独立验收，可以单独成为一个阶段，但该阶段内仍要拆出具体任务。
 - 任务完成后只在对应行的“是否完成”列填写完成标记或简短日期；未完成保持空白。
-- 如果任务拆分，新增子任务应保持同一阶段号，例如 `P5-T2`。
+- 如果任务拆分，新增子任务应保持同一阶段号，例如 `P3-T4`。
 - 阶段状态以本文档为准；实验事实和失败原因应落到 `repro/chronos_rmb/reports/` 或对应记录文件。
