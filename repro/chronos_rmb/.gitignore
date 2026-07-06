@@ -1,0 +1,10 @@
+# Local generated outputs. Keep source configs, scripts, and small reports tracked.
+/outputs/
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.log
+events.out.tfevents.*
+__pycache__/
+*.pyc
