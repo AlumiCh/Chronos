@@ -7,9 +7,10 @@
 1. `CURRENT_DECISIONS.md`：当前有效主线、边界和默认路径策略。
 2. `phase_plan.md`：阶段任务、依赖关系、交付物和完成状态。
 3. `REPO_MAP.md`：文档状态字段、仓库结构、只读/可写区域。
-4. `README.md`、`RMBench/README.md`：官方公开范围和 RMBench 原始说明。
-5. `RMBench/policy/Chronos/`：官方 Chronos policy 代码，只读检索。
-6. `repro/chronos_rmb/`：本地复现 overlay、配置副本、wrapper、日志和报告。
+4. `.agents/skills/`：项目级 Codex skills，约束 Agent 自动触发的复现工作流。
+5. `README.md`、`RMBench/README.md`：官方公开范围和 RMBench 原始说明。
+6. `RMBench/policy/Chronos/`：官方 Chronos policy 代码，只读检索。
+7. `repro/chronos_rmb/`：本地复现 overlay、配置副本、wrapper、日志和报告。
 
 ## 文档状态字段
 
@@ -28,6 +29,7 @@
 | `CURRENT_DECISIONS.md` | current | source_of_truth | yes | 2026-07-06 | 当前复现主线和有效决策 |
 | `phase_plan.md` | current | source_of_truth | yes | 2026-07-06 | 阶段任务状态来源 |
 | `REPO_MAP.md` | current | navigation | yes | 2026-07-06 | 仓库阅读顺序和状态登记 |
+| `.agents/skills/*` | current | local_overlay | yes | 2026-07-06 | 项目级 Codex skills，只安装在本仓库 |
 | `README.md` | current | upstream_reference | no | 2026-07-06 | 官方 release 范围，不记录本地进度 |
 | `RMBench/README.md` | current | upstream_reference | no | 2026-07-06 | RMBench 原始说明 |
 | `RMBench/policy/Chronos/*` | current | upstream_reference | no | 2026-07-06 | 官方 Chronos 代码，只读 |
@@ -46,6 +48,7 @@
 | `RMBench/task_config/` | RMBench 任务配置 | 只读配置原件 |
 | `RMBench/data/` | RMBench 数据下载目标之一 | 本地数据区，不提交 |
 | `RMBench/assets/` | RMBench assets 下载目标之一 | 本地资产区，不提交 |
+| `.agents/skills/` | 项目级 Codex skills 和 mattpocock adapter 子集 | 可写项目维护区；不写系统级 skills |
 | `repro/chronos_rmb/configs/` | 本地配置副本，例如 deploy/training smoke 配置 | 可写 overlay |
 | `repro/chronos_rmb/scripts/` | 本地路径参数化 wrapper 和烟测脚本 | 可写 overlay |
 | `repro/chronos_rmb/reports/` | 环境检查、数据 manifest、训练/评估记录、汇报材料 | 可写 overlay |
@@ -53,7 +56,7 @@
 
 ## 只读和可写规则
 
-- 默认可编辑：`CURRENT_DECISIONS.md`、`phase_plan.md`、`REPO_MAP.md`、`repro/chronos_rmb/**`。
+- 默认可编辑：`CURRENT_DECISIONS.md`、`phase_plan.md`、`REPO_MAP.md`、`.agents/skills/**`、`repro/chronos_rmb/**`。
 - 默认不可编辑：`README.md`、`RMBench/policy/Chronos/**`、`RMBench/script/**`、`RMBench/task_config/**`、`RMBench/envs/**`。
 - 如果必须调整官方配置，先复制到 `repro/chronos_rmb/configs/`，再由 overlay wrapper 引用副本。
 - 如果必须对官方代码做 bug fix，应先在计划或 issue 里说明原因、风险和最小 diff，得到用户明确授权后再改。

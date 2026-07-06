@@ -56,6 +56,7 @@ export CHRONOS_OUTPUT_ROOT=$CHRONOS_REPRO_ROOT/outputs
 - `CURRENT_DECISIONS.md`
 - `phase_plan.md`
 - `REPO_MAP.md`
+- `.agents/skills/**`
 - `repro/chronos_rmb/**`
 
 默认不允许编辑：

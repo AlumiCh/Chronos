@@ -11,6 +11,7 @@
 | P3-T1 | 校验并整理下载数据 split | P2-T1 | `repro/chronos_rmb/data_manifest.md` | `train/*.hdf5` 和 `test/*.hdf5` 数量、字段、路径明确 | |
 | P2-T1 | 下载 RMBench assets/data | P1-T1 | 本地 `RMBench/assets/`、`RMBench/data/` | `aloha-agilex` assets 和 `cover_blocks/demo_clean` HDF5 可找到 | |
 | P1-T1 | 建立 Chronos 环境并验证 CUDA/Mamba | P0-T1 | `repro/chronos_rmb/env_check.md` | `torch.cuda.is_available()`、`mamba_ssm`、`causal_conv1d` 可导入 | |
+| P0-T2 | 安装项目级 Codex skills 和 mattpocock adapter 子集 | P0-T1 | `.agents/skills/` | 项目级 skills 可自动触发，覆盖 repo map、data smoke、train/eval smoke、review guard 和 mattpocock research/debug/review adapter | 2026-07-06 完成 |
 | P0-T1 | 建立仓库维护入口、只读边界和 overlay 约定 | 无 | `phase_plan.md`、`REPO_MAP.md`、`CURRENT_DECISIONS.md` | 人和 Agent 能明确当前主线、文档状态、可写/只读边界 | 2026-07-06 完成 |
 
 ## 更新规则
