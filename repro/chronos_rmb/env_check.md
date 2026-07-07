@@ -169,6 +169,62 @@ curl -fL --retry 5 --retry-all-errors --connect-timeout 20 -o /tmp/mamba_ssm-2.2
 
 `P1-T1` 已完成：`torch.cuda.is_available()`、`causal_conv1d`、`mamba_ssm` 均在 `Chronos` 环境中真实验证通过。
 
+## Phase 3 训练入口依赖补充
+
+补充日期：2026-07-07
+
+当前机器的可访问仓库根目录为：
+
+```text
+/home/fly/文档/LvChen_workspace/Chronos
+```
+
+为运行官方 `RMBench/policy/Chronos/train_par_3D_IMLE_EE.py` 中的 Lightning 训练入口，已补充：
+
+```bash
+PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 conda run --no-capture-output -n Chronos python -m pip install pytorch-lightning tensorboard
+```
+
+安装后验证：
+
+```bash
+PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 conda run --no-capture-output -n Chronos python - <<'PY'
+import sys
+from pathlib import Path
+root = Path.cwd()
+sys.path.insert(0, str(root / 'RMBench' / 'policy' / 'Chronos'))
+from train_par_3D_IMLE_EE import LitMambaParallel, WarmupEMACallback
+from mamba_policy_par_3D_IMLE import MambaConfig
+print('import-ok', LitMambaParallel.__name__, WarmupEMACallback.__name__, MambaConfig.__name__)
+PY
+```
+
+结果：
+
+```text
+import-ok LitMambaParallel WarmupEMACallback MambaConfig
+```
+
+当前已验证版本：
+
+```text
+pytorch-lightning==2.6.5
+tensorboard==2.21.0
+torch==2.11.0+cu128
+mamba-ssm==2.3.2.post1
+causal-conv1d==1.6.2.post1
+```
+
+残余风险：
+
+```text
+mamba-ssm 2.3.2.post1 requires apache-tvm-ffi, which is not installed.
+mamba-ssm 2.3.2.post1 requires quack-kernels, which is not installed.
+mamba-ssm 2.3.2.post1 requires tilelang, which is not installed.
+```
+
+上述 `pip check` 问题目前只确认存在于包依赖声明层；`mamba_ssm`、`causal_conv1d` 和官方训练模块 import 已通过。训练 forward/backward 是否需要这三个包，需在 Phase 3 训练烟测中确认。
+
 ## Phase 2 依赖补充
 
 补充日期：2026-07-06

@@ -1,0 +1,44 @@
+# Local Phase 3 Chronos training smoke config.
+# Official RMBench/policy/Chronos files remain read-only.
+
+task_name: cover_blocks
+
+data:
+  train_dir: ${CHRONOS_COVER_BLOCKS_TRAIN_DIR}
+  val_dir: ${CHRONOS_COVER_BLOCKS_TEST_DIR}
+  scaler_path: ${CHRONOS_SCALER_PATH}
+  max_train_trajectories: 2
+  max_val_trajectories: 1
+  max_frames_per_trajectory: 32
+
+model:
+  embed_dim: 1024
+  d_model: 1024
+  action_dim: 16
+  lowdim_dim: 16
+  num_blocks: 6
+  future_steps: 16
+
+training:
+  seed: 42
+  accelerator: gpu
+  devices: [0]
+  precision: 32
+  max_epochs: 1
+  batch_size: 1
+  num_workers: 0
+  accumulate_grad_batches: 1
+  gradient_clip_val: 1.0
+  log_every_n_steps: 1
+  limit_train_batches: 1
+  limit_val_batches: 1
+  check_val_every_n_epoch: 1
+  learning_rate: 0.00017
+  weight_decay: 0.0001
+  warmup_epochs: 1
+  eta_min: 0.00003
+
+output:
+  checkpoint_dir: ${CHRONOS_OUTPUT_ROOT}/phase3_train_smoke/checkpoints/cover_blocks/EE_16
+  log_dir: ${CHRONOS_OUTPUT_ROOT}/phase3_train_smoke/logs
+  resume_from_last: false
