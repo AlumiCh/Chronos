@@ -26,8 +26,8 @@
 
 | 路径 | doc_status | truth_role | writable | last_verified | notes |
 |---|---|---|---|---|---|
-| `CURRENT_DECISIONS.md` | current | source_of_truth | yes | 2026-07-07 | 当前复现主线和有效决策；已记录 Phase 3 前先本地重采集补齐数据 |
-| `phase_plan.md` | current | source_of_truth | yes | 2026-07-07 | 阶段任务状态来源；Phase 2 P2-T4 到 P2-T7 已完成，下一步进入 Phase 3 |
+| `CURRENT_DECISIONS.md` | current | source_of_truth | yes | 2026-07-07 | 当前复现主线和有效决策；长期目标聚焦 RMBench 基准复现，近期仍先完成 RMBench smoke 到 full-task 扩展 |
+| `phase_plan.md` | current | source_of_truth | yes | 2026-07-07 | 阶段任务状态来源；已收敛到 Phase 10，汇报阶段后移到 RMBench 基准复现链路之后 |
 | `REPO_MAP.md` | current | navigation | yes | 2026-07-07 | 仓库阅读顺序和状态登记 |
 | `.agents/skills/*` | current | local_overlay | yes | 2026-07-06 | 项目级 Codex skills，只安装在本仓库 |
 | `README.md` | current | upstream_reference | no | 2026-07-06 | 官方 release 范围，不记录本地进度 |
@@ -37,7 +37,7 @@
 | `RMBench/script/*` | current | upstream_reference | no | 2026-07-06 | 官方安装、下载、采集、评估入口，只读 |
 | `RMBench/envs/*` | current | upstream_reference | no | 2026-07-06 | RMBench 仿真环境，只读 |
 | `repro/chronos_rmb/` | current | local_overlay | yes | 2026-07-06 | 本地复现配置、wrapper、报告和可写工作区 |
-| `repro/chronos_rmb/env_check.md` | current | evidence | yes | 2026-07-06 | Phase 1 T1 环境与 CUDA/Mamba 验证证据 |
+| `repro/chronos_rmb/env_check.md` | current | evidence | yes | 2026-07-07 | Phase 1 T1 环境与 CUDA/Mamba 验证证据；已补充 Phase 3 Lightning/TensorBoard 训练入口依赖和当前 mamba-ssm pip check 残余风险 |
 | `repro/chronos_rmb/reports/download_plan.md` | current | evidence | yes | 2026-07-06 | Phase 1 T2 官方下载入口和本地路径计划 |
 | `repro/chronos_rmb/reports/assets_data_fetch.md` | current | evidence | yes | 2026-07-06 | Phase 1 T3/T4 assets 和 HDF5 获取状态 |
 | `repro/chronos_rmb/scripts/prepare_phase2_data.py` | current | local_overlay | yes | 2026-07-06 | Phase 2 split、Dataset smoke 和 scaler 生成脚本 |
@@ -49,6 +49,11 @@
 | `repro/chronos_rmb/configs/recollect_demo_clean.local.yml` | current | local_overlay | yes | 2026-07-07 | Phase 2 P2-T5 本地重采集配置副本 |
 | `repro/chronos_rmb/scripts/recollect_cover_blocks_demo_clean.py` | current | local_overlay | yes | 2026-07-07 | Phase 2 P2-T5 本地重采集 wrapper；默认含 asset overlay、runtime shim、stride sampler、denoiser override 和 ffmpeg bridge |
 | `repro/chronos_rmb/runtime_shims/` | current | local_overlay | yes | 2026-07-07 | 本地重采集 runtime compatibility shim；当前用于 Curobo v0.7.8 与 `warp-lang` API 兼容 |
+| `repro/chronos_rmb/configs/train_smoke.local.yml` | current | local_overlay | yes | 2026-07-07 | Phase 3 P3-T1 训练 smoke 最小配置；控制本地 split、scaler、epoch、batch、输出路径 |
+| `repro/chronos_rmb/scripts/train_smoke.py` | current | local_overlay | yes | 2026-07-07 | Phase 3 P3-T1 训练 smoke wrapper；复用官方 Chronos Dataset、collate、MambaConfig、LightningModule 和 callback，不修改官方训练脚本 |
+| `repro/chronos_rmb/reports/train_smoke_handoff.md` | current | evidence | yes | 2026-07-07 | Phase 3 训练运行前交接命令、首次失败和 wrapper 修正记录 |
+| `repro/chronos_rmb/reports/train_smoke.md` | current | evidence | yes | 2026-07-07 | Phase 3 P3-T2/P3-T3 训练完成、loss、checkpoint 保存和 checkpoint 加载验证证据 |
+| `repro/chronos_rmb/reports/paper_reproduction_scope.md` | current | evidence | yes | 2026-07-07 | RMBench 基准复现目标范围、Table V/Figure 7/Figure 8 目标和当前资源边界 |
 
 ## 目录结构概览
 

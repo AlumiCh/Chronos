@@ -4,16 +4,17 @@
 
 ## 当前有效主线
 
-- 最小目标：先跑通官方当前公开代码的 `RMBench cover_blocks demo_clean` 数据、scaler、短训练、少量评估闭环。
-- 工程优先级：先补齐可被官方 3D collate 消费的 55 条本地重采集数据，再确认训练入口、checkpoint、评估入口能闭环；之后再讨论论文表格数值。
+- 长期目标：聚焦 RMBench 基准下复现 Chronos 论文结果，覆盖 RMBench 全任务数据、Chronos 训练/eval、RMBench baseline 对照、结果表格重建和差距分析；最终汇报后移到 RMBench 基准复现链路之后。
+- 近期目标：先完成官方当前公开代码的 `RMBench cover_blocks demo_clean` 数据、scaler、短训练、少量评估闭环，再扩展到 RMBench 全任务和论文级 eval。
+- 工程优先级：先补齐可被官方 3D collate 消费的 55 条本地重采集数据，再确认训练入口、checkpoint、评估入口能闭环；之后按 `phase_plan.md` Phase 5-10 推进 RMBench 基准全量结果复现、表格重建和差距分析。
 - 当前仓库公开范围：RMBench 版 Chronos policy、3D point-cloud policy、Mamba 历史编码、IMLE coarse prior、second-order acceleration refinement、RMBench training/eval entrypoints。
 
 ## 当前不做
 
 - 不重写 Chronos 算法。
 - 不直接修改官方 `RMBench/` 代码和配置原件。
-- 不复现整篇论文全部表格。
-- 不声明 ALOHA、RoboTwin 2.0、真实机器人部署、预训练 checkpoint 已经可复现；这些在官方 README 中属于 coming soon 或未随当前仓库公开。
+- 不把 smoke 结果当成 RMBench 基准论文数值复现；RMBench 基准结果必须经过 `phase_plan.md` 的 Phase 5 到 Phase 10。
+- 不在未经用户逐次明确授权的情况下启动长训练或完整 benchmark。
 
 ## 路径和 overlay 策略
 
@@ -44,6 +45,9 @@ Phase 2 本地重采集已补齐 55 个 `cover_blocks demo_clean` episode。全�
 
 - 训练和评估烟测使用 overlay wrapper。
 - Phase 3 训练烟测应使用本地重采集数据 split，不使用公开 50 条空点云 HDF5。
+- Phase 3 训练运行前入口为 `repro/chronos_rmb/scripts/train_smoke.py`，最小配置为 `repro/chronos_rmb/configs/train_smoke.local.yml`，运行交接命令记录在 `repro/chronos_rmb/reports/train_smoke_handoff.md`。
+- Phase 3 短训练烟测已完成，证据记录在 `repro/chronos_rmb/reports/train_smoke.md`；本地 checkpoint 为 `repro/chronos_rmb/outputs/phase3_train_smoke/checkpoints/cover_blocks/EE_16/last.ckpt`，下一步进入 Phase 4 少量 eval smoke。
+- RMBench 基准复现计划从 Phase 5 开始，先形成 `repro/chronos_rmb/reports/paper_reproduction_scope.md` 和资源门禁矩阵；最终汇报阶段后移到 Phase 10。
 - 本地重采集入口为 `repro/chronos_rmb/scripts/recollect_cover_blocks_demo_clean.py`，配置为 `repro/chronos_rmb/configs/recollect_demo_clean.local.yml`，默认输出根目录为 `repro/chronos_rmb/outputs/recollected_data`。
 - 本地重采集 wrapper 默认生成本地 asset overlay 到 `repro/chronos_rmb/outputs/asset_overlays/aloha-agilex`，用于修正 `aloha-agilex` Curobo YAML 中的旧绝对路径；不直接改官方 `RMBench/assets/embodiments/aloha-agilex/*.yml`。
 - 本地重采集 wrapper 默认启用 `repro/chronos_rmb/runtime_shims/`，为 Curobo v0.7.8 兼容当前 `warp-lang` 顶层 torch interop API；不改外部 Curobo 源码。
