@@ -5,7 +5,7 @@
 ## 当前有效主线
 
 - 最小目标：先跑通官方当前公开代码的 `RMBench cover_blocks demo_clean` 数据、scaler、短训练、少量评估闭环。
-- 工程优先级：先确认数据路径、训练入口、checkpoint、评估入口能闭环；之后再讨论论文表格数值。
+- 工程优先级：先补齐可被官方 3D collate 消费的 55 条本地重采集数据，再确认训练入口、checkpoint、评估入口能闭环；之后再讨论论文表格数值。
 - 当前仓库公开范围：RMBench 版 Chronos policy、3D point-cloud policy、Mamba 历史编码、IMLE coarse prior、second-order acceleration refinement、RMBench training/eval entrypoints。
 
 ## 当前不做
@@ -35,11 +35,12 @@ export CHRONOS_SCALER_PATH=$CHRONOS_OUTPUT_ROOT/scalers/scaler_cover_blocks_ee_3
 
 注意：上游 `README.md` 示例写的是 55 条演示、`50 train / 5 test`；2026-07-06 通过 Hugging Face API 核对官方 `TianxingChen/RMBench` dataset 的 `data/cover_blocks/demo_clean/data` 路径，当前只公开 `episode0.hdf5` 到 `episode49.hdf5` 共 50 个文件，直接请求 `episode50.hdf5` 返回 404。因此这里是基于当前公开数据的本地 smoke split，不是论文正式 55 条 split。
 
-Phase 2 scaler 已生成到 `$CHRONOS_SCALER_PATH`，并已在 `Chronos` conda 环境中完成 Dataset/scaler smoke。当前本地 HDF5 的 `pointcloud` 字段全为空 `[L, 0]`，官方 Dataset 可输出 `obs/actions/point_cloud` shape，但官方 collate 期望 `[L, N, 6]` 点云；进入训练烟测前必须先处理这个 schema 差异。
+Phase 2 scaler 已生成到 `$CHRONOS_SCALER_PATH`，并已在 `Chronos` conda 环境中完成 Dataset/scaler smoke。当前本地 HDF5 的 `pointcloud` 字段全为空 `[L, 0]`，官方 Dataset 可输出 `obs/actions/point_cloud` shape，但官方 collate 期望 `[L, N, 6]` 点云；进入训练烟测前必须先处理这个 schema 差异。当前阶段路线是不新增官方数据复核任务，跑通工程闭环前先通过本地重采集补齐 55 条非空点云数据。
 
 ## 运行策略
 
 - 训练和评估烟测使用 overlay wrapper。
+- Phase 3 训练烟测依赖本地重采集数据补齐完成，不使用当前空点云 HDF5 直接进入工程闭环。
 - 不直接改以下官方文件：
   - `RMBench/policy/Chronos/train_par_3D_IMLE_EE.py`
   - `RMBench/policy/Chronos/M_dataset_robotwin3D_E.py`

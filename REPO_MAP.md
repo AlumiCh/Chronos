@@ -26,9 +26,9 @@
 
 | 路径 | doc_status | truth_role | writable | last_verified | notes |
 |---|---|---|---|---|---|
-| `CURRENT_DECISIONS.md` | current | source_of_truth | yes | 2026-07-06 | 当前复现主线和有效决策 |
-| `phase_plan.md` | current | source_of_truth | yes | 2026-07-06 | 阶段任务状态来源 |
-| `REPO_MAP.md` | current | navigation | yes | 2026-07-06 | 仓库阅读顺序和状态登记 |
+| `CURRENT_DECISIONS.md` | current | source_of_truth | yes | 2026-07-07 | 当前复现主线和有效决策；已记录 Phase 3 前先本地重采集补齐数据 |
+| `phase_plan.md` | current | source_of_truth | yes | 2026-07-07 | 阶段任务状态来源；Phase 2 已加入本地重采集前置任务 |
+| `REPO_MAP.md` | current | navigation | yes | 2026-07-07 | 仓库阅读顺序和状态登记 |
 | `.agents/skills/*` | current | local_overlay | yes | 2026-07-06 | 项目级 Codex skills，只安装在本仓库 |
 | `README.md` | current | upstream_reference | no | 2026-07-06 | 官方 release 范围，不记录本地进度 |
 | `RMBench/README.md` | current | upstream_reference | no | 2026-07-06 | RMBench 原始说明 |
