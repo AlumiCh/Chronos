@@ -34,7 +34,7 @@
 | P3-T2 | 跑 1 epoch / 小 batch 训练烟测 | P3-T1 | `repro/chronos_rmb/outputs/` 下 checkpoint/log | 能打印 train/val loss，并生成 `last.ckpt` 或明确失败原因 | |
 | P3-T3 | 验证本地 checkpoint 可加载 | P3-T2 | `repro/chronos_rmb/reports/train_smoke.md` | checkpoint 路径、模型加载入口、关键配置来源明确 | |
 
-进入 Phase 3 前必须先完成 Phase 2 的本地数据补齐任务：补齐到 55 个 `cover_blocks demo_clean` episode，形成 `50 train / 5 test` split，并确认 `pointcloud` 为官方 collate 可消费的 `[L, N, 6]`，优先目标为 `[L, 1024, 6]`。当前不新增官方数据复核任务；跑通工程闭环前先走本地重采集补齐路线。`Chronos` conda 环境已补齐 Phase 2 Dataset import 所需的 `scipy` 和 headless `cv2`。
+进入 Phase 3 前必须先完成 Phase 2 的本地数据补齐任务：补齐到 55 个 `cover_blocks demo_clean` episode，形成 `50 train / 5 test` split，并确认 `pointcloud` 为官方 collate 可消费的 `[L, N, 6]`，优先目标为 `[L, 1024, 6]`。该前置条件已于 2026-07-07 基于本地重采集数据完成；Phase 3 应使用 `repro/chronos_rmb/outputs/recollected_data` 下的 split 和 scaler。`Chronos` conda 环境已补齐 Phase 2 Dataset import 所需的 `scipy` 和 headless `cv2`。
 
 ## Phase 2：RMBench 数据 split、本地重采集和 scaler 就绪
 
@@ -45,10 +45,10 @@
 | P2-T1 | 校验并整理下载数据 split | P1-T4 | `repro/chronos_rmb/data_manifest.md` | `train/*.hdf5` 和 `test/*.hdf5` 数量、字段、路径明确 | 2026-07-06 完成 |
 | P2-T2 | 检查 Dataset 读取字段和 shape | P2-T1 | `repro/chronos_rmb/reports/data_smoke.md` | Dataset 能找到 train HDF5，并输出 obs/action/pointcloud shape 或明确 schema 差异 | 2026-07-06 完成 |
 | P2-T3 | 生成或定位 `cover_blocks demo_clean` scaler | P2-T2 | `scaler_cover_blocks_ee_3d.pth` 或 overlay scaler 输出 | scaler 与当前数据字段兼容，训练配置能引用该路径 | 2026-07-06 完成 |
-| P2-T4 | 补齐数据阻断报告和本地重采集计划 | P2-T3 | `repro/chronos_rmb/reports/data_recollection_plan.md` | 记录当前 50/55、空 `pointcloud`、不可由 `_traj_data` 重建点云的证据；明确不新增官方数据复核任务，Phase 3 前先本地重采集补齐 | |
-| P2-T5 | 准备本地重采集 overlay 配置和 wrapper | P2-T4 | `repro/chronos_rmb/configs/recollect_demo_clean.local.yml`、`repro/chronos_rmb/scripts/recollect_cover_blocks_demo_clean.py` | 配置从官方 `demo_clean.yml` 复制并最小改动，输出写入 overlay 或外部数据路径；官方 `RMBench/task_config/demo_clean.yml` 和采集源码未被修改 | |
-| P2-T6 | 本地重采集 55 条 `cover_blocks demo_clean` 数据 | P2-T5 | 本地重采集 HDF5、video、轨迹缓存或失败报告 | 产出 55 个 episode，或明确失败卡在依赖、assets、渲染、物理仿真、路径哪一层；生成物不提交 Git | |
-| P2-T7 | 校验重采集数据 split、点云和 scaler | P2-T6 | `repro/chronos_rmb/data_manifest.md`、`repro/chronos_rmb/reports/data_smoke.md`、`scaler_cover_blocks_ee_3d.pth` 或 overlay scaler 输出 | 基于重采集数据形成 `50 train / 5 test` split；Dataset 和 collate 通过；`pointcloud` 为 `[L, N, 6]` 且目标为 `[L, 1024, 6]`；scaler 与训练路径一致 | |
+| P2-T4 | 补齐数据阻断报告和本地重采集计划 | P2-T3 | `repro/chronos_rmb/reports/data_recollection_plan.md` | 记录当前 50/55、空 `pointcloud`、不可由 `_traj_data` 重建点云的证据；明确不新增官方数据复核任务，Phase 3 前先本地重采集补齐 | 2026-07-07 完成 |
+| P2-T5 | 准备本地重采集 overlay 配置和 wrapper | P2-T4 | `repro/chronos_rmb/configs/recollect_demo_clean.local.yml`、`repro/chronos_rmb/scripts/recollect_cover_blocks_demo_clean.py` | 配置从官方 `demo_clean.yml` 复制并最小改动，输出写入 overlay 或外部数据路径；官方 `RMBench/task_config/demo_clean.yml` 和采集源码未被修改 | 2026-07-07 完成 |
+| P2-T6 | 本地重采集 55 条 `cover_blocks demo_clean` 数据 | P2-T5 | 本地重采集 HDF5、video、轨迹缓存或失败报告 | 产出 55 个 episode，或明确失败卡在依赖、assets、渲染、物理仿真、路径哪一层；生成物不提交 Git | 2026-07-07 完成 |
+| P2-T7 | 校验重采集数据 split、点云和 scaler | P2-T6 | `repro/chronos_rmb/data_manifest.md`、`repro/chronos_rmb/reports/data_smoke.md`、`scaler_cover_blocks_ee_3d.pth` 或 overlay scaler 输出 | 基于重采集数据形成 `50 train / 5 test` split；Dataset 和 collate 通过；`pointcloud` 为 `[L, N, 6]` 且目标为 `[L, 1024, 6]`；scaler 与训练路径一致 | 2026-07-07 完成 |
 
 ## Phase 1：环境、assets 和数据获取
 

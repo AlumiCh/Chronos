@@ -20,27 +20,36 @@
 官方代码只读，路径通过 env var 或 overlay CLI wrapper 参数化。默认变量：
 
 ```bash
-export CHRONOS_REPO_ROOT=/home/cuhk/Documents/LvChen/Chronos
+export CHRONOS_REPO_ROOT=/home/fly/文档/LvChen_workspace/Chronos
 export RMBENCH_ROOT=$CHRONOS_REPO_ROOT/RMBench
 export CHRONOS_REPRO_ROOT=$CHRONOS_REPO_ROOT/repro/chronos_rmb
-export CHRONOS_DATA_ROOT=$RMBENCH_ROOT/data/data
+export CHRONOS_DATA_ROOT=$CHRONOS_REPRO_ROOT/outputs/recollected_data
 export CHRONOS_OUTPUT_ROOT=$CHRONOS_REPRO_ROOT/outputs
 export CHRONOS_SCALER_PATH=$CHRONOS_OUTPUT_ROOT/scalers/scaler_cover_blocks_ee_3d.pth
 ```
 
-`CHRONOS_DATA_ROOT` 已由本地 HDF5 路径确认：`$CHRONOS_DATA_ROOT/cover_blocks/demo_clean/data/episode0.hdf5` 可打开。Phase 2 已将当前本地 50 个 HDF5 通过相对 symlink 整理为 smoke split：
+当前机器的实测路径记录在 `repro/chronos_rmb/configs/phase2_data_paths.env`。`CHRONOS_DATA_ROOT` 当前指向本地重采集输出：
 
-- `$CHRONOS_DATA_ROOT/cover_blocks/demo_clean/data/train/episode0.hdf5` 到 `episode39.hdf5`
-- `$CHRONOS_DATA_ROOT/cover_blocks/demo_clean/data/test/episode40.hdf5` 到 `episode49.hdf5`
+- `$CHRONOS_DATA_ROOT/cover_blocks/demo_clean/data/episode0.hdf5` 到 `episode54.hdf5`
+- `$CHRONOS_DATA_ROOT/cover_blocks/demo_clean/data/train/episode0.hdf5` 到 `episode49.hdf5`
+- `$CHRONOS_DATA_ROOT/cover_blocks/demo_clean/data/test/episode50.hdf5` 到 `episode54.hdf5`
 
-注意：上游 `README.md` 示例写的是 55 条演示、`50 train / 5 test`；2026-07-06 通过 Hugging Face API 核对官方 `TianxingChen/RMBench` dataset 的 `data/cover_blocks/demo_clean/data` 路径，当前只公开 `episode0.hdf5` 到 `episode49.hdf5` 共 50 个文件，直接请求 `episode50.hdf5` 返回 404。因此这里是基于当前公开数据的本地 smoke split，不是论文正式 55 条 split。
+注意：上游 `README.md` 示例写的是 55 条演示、`50 train / 5 test`；2026-07-06 通过 Hugging Face API 核对官方 `TianxingChen/RMBench` dataset 的 `data/cover_blocks/demo_clean/data` 路径，当前只公开 `episode0.hdf5` 到 `episode49.hdf5` 共 50 个文件，直接请求 `episode50.hdf5` 返回 404。这是本地重采集路线的历史触发原因，不再作为当前 Phase 3 数据输入。
 
-Phase 2 scaler 已生成到 `$CHRONOS_SCALER_PATH`，并已在 `Chronos` conda 环境中完成 Dataset/scaler smoke。当前本地 HDF5 的 `pointcloud` 字段全为空 `[L, 0]`，官方 Dataset 可输出 `obs/actions/point_cloud` shape，但官方 collate 期望 `[L, N, 6]` 点云；进入训练烟测前必须先处理这个 schema 差异。当前阶段路线是不新增官方数据复核任务，跑通工程闭环前先通过本地重采集补齐 55 条非空点云数据。
+上述“公开数据只含 50 条且点云为空”的事实保留为历史阻断记录；当前 Phase 3 不再使用这批公开 HDF5 作为训练 smoke 输入。
+
+Phase 2 本地重采集已补齐 55 个 `cover_blocks demo_clean` episode。全量 HDF5 检查确认 `pointcloud` 均为 `[L, 1024, 6]`，官方 Dataset 和 `parallel_collate_fn_3d` 已通过；scaler 已基于重采集 train split 重新生成到 `$CHRONOS_SCALER_PATH`。
 
 ## 运行策略
 
 - 训练和评估烟测使用 overlay wrapper。
-- Phase 3 训练烟测依赖本地重采集数据补齐完成，不使用当前空点云 HDF5 直接进入工程闭环。
+- Phase 3 训练烟测应使用本地重采集数据 split，不使用公开 50 条空点云 HDF5。
+- 本地重采集入口为 `repro/chronos_rmb/scripts/recollect_cover_blocks_demo_clean.py`，配置为 `repro/chronos_rmb/configs/recollect_demo_clean.local.yml`，默认输出根目录为 `repro/chronos_rmb/outputs/recollected_data`。
+- 本地重采集 wrapper 默认生成本地 asset overlay 到 `repro/chronos_rmb/outputs/asset_overlays/aloha-agilex`，用于修正 `aloha-agilex` Curobo YAML 中的旧绝对路径；不直接改官方 `RMBench/assets/embodiments/aloha-agilex/*.yml`。
+- 本地重采集 wrapper 默认启用 `repro/chronos_rmb/runtime_shims/`，为 Curobo v0.7.8 兼容当前 `warp-lang` 顶层 torch interop API；不改外部 Curobo 源码。
+- 本地重采集 wrapper 默认使用 `--pointcloud-sampler stride`，绕开官方 PyTorch3D FPS 在 HDF5/pointcloud 阶段的长时间卡顿；这是工程闭环优先的本地数据下采样策略，可用 `--pointcloud-sampler official` 回退官方 FPS。
+- 本地重采集 wrapper 默认使用 `--ray-tracing-denoiser none`，拦截官方 `oidn` denoiser 设置，避免当前机器在 HDF5/pointcloud 渲染阶段出现 `svulkan2 OIDN Error` 刷屏；可用 `--ray-tracing-denoiser official` 回退官方设置。
+- 本地重采集 wrapper 若在 PATH 中找不到 `ffmpeg`，会使用已安装的 `imageio-ffmpeg` 在 `repro/chronos_rmb/outputs/runtime_bin/ffmpeg` 生成本地桥接入口，并仅对当前采集进程 prepend PATH；不改官方 `RMBench/envs/utils/images_to_video.py`。
 - 不直接改以下官方文件：
   - `RMBench/policy/Chronos/train_par_3D_IMLE_EE.py`
   - `RMBench/policy/Chronos/M_dataset_robotwin3D_E.py`

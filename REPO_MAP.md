@@ -27,7 +27,7 @@
 | 路径 | doc_status | truth_role | writable | last_verified | notes |
 |---|---|---|---|---|---|
 | `CURRENT_DECISIONS.md` | current | source_of_truth | yes | 2026-07-07 | 当前复现主线和有效决策；已记录 Phase 3 前先本地重采集补齐数据 |
-| `phase_plan.md` | current | source_of_truth | yes | 2026-07-07 | 阶段任务状态来源；Phase 2 已加入本地重采集前置任务 |
+| `phase_plan.md` | current | source_of_truth | yes | 2026-07-07 | 阶段任务状态来源；Phase 2 P2-T4 到 P2-T7 已完成，下一步进入 Phase 3 |
 | `REPO_MAP.md` | current | navigation | yes | 2026-07-07 | 仓库阅读顺序和状态登记 |
 | `.agents/skills/*` | current | local_overlay | yes | 2026-07-06 | 项目级 Codex skills，只安装在本仓库 |
 | `README.md` | current | upstream_reference | no | 2026-07-06 | 官方 release 范围，不记录本地进度 |
@@ -41,9 +41,14 @@
 | `repro/chronos_rmb/reports/download_plan.md` | current | evidence | yes | 2026-07-06 | Phase 1 T2 官方下载入口和本地路径计划 |
 | `repro/chronos_rmb/reports/assets_data_fetch.md` | current | evidence | yes | 2026-07-06 | Phase 1 T3/T4 assets 和 HDF5 获取状态 |
 | `repro/chronos_rmb/scripts/prepare_phase2_data.py` | current | local_overlay | yes | 2026-07-06 | Phase 2 split、Dataset smoke 和 scaler 生成脚本 |
-| `repro/chronos_rmb/configs/phase2_data_paths.env` | current | local_overlay | yes | 2026-07-06 | Phase 2 train/test/scaler 本地路径 |
-| `repro/chronos_rmb/data_manifest.md` | current | evidence | yes | 2026-07-06 | Phase 2 HDF5 split、字段和路径 manifest |
-| `repro/chronos_rmb/reports/data_smoke.md` | current | evidence | yes | 2026-07-06 | Phase 2 Dataset shape、点云 schema 差异和 scaler 证据 |
+| `repro/chronos_rmb/configs/phase2_data_paths.env` | current | local_overlay | yes | 2026-07-07 | Phase 2 重采集 train/test/scaler 当前路径 |
+| `repro/chronos_rmb/data_manifest.md` | current | evidence | yes | 2026-07-07 | Phase 2 重采集 55 条 HDF5、split、字段和路径 manifest |
+| `repro/chronos_rmb/reports/data_smoke.md` | current | evidence | yes | 2026-07-07 | Phase 2 重采集 Dataset、collate、点云和 scaler 证据 |
+| `repro/chronos_rmb/reports/data_recollection_plan.md` | current | evidence | yes | 2026-07-07 | Phase 2 P2-T4 数据阻断和本地重采集计划 |
+| `repro/chronos_rmb/reports/recollection_run_handoff.md` | current | evidence | yes | 2026-07-07 | Phase 2 P2-T6 运行前交接命令和进度输出说明 |
+| `repro/chronos_rmb/configs/recollect_demo_clean.local.yml` | current | local_overlay | yes | 2026-07-07 | Phase 2 P2-T5 本地重采集配置副本 |
+| `repro/chronos_rmb/scripts/recollect_cover_blocks_demo_clean.py` | current | local_overlay | yes | 2026-07-07 | Phase 2 P2-T5 本地重采集 wrapper；默认含 asset overlay、runtime shim、stride sampler、denoiser override 和 ffmpeg bridge |
+| `repro/chronos_rmb/runtime_shims/` | current | local_overlay | yes | 2026-07-07 | 本地重采集 runtime compatibility shim；当前用于 Curobo v0.7.8 与 `warp-lang` API 兼容 |
 
 ## 目录结构概览
 
