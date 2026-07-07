@@ -1,0 +1,22 @@
+# Local Phase 4 Chronos eval smoke deploy config.
+# Official RMBench/policy/Chronos/deploy_policy.yml remains read-only.
+
+policy_name: Chronos
+task_name: cover_blocks
+task_config: demo_clean_eval_smoke
+ckpt_setting: phase3_train_smoke_last
+seed: 42
+instruction_type: unseen
+
+ckpt_path: ${CHRONOS_OUTPUT_ROOT}/phase3_train_smoke/checkpoints/cover_blocks/EE_16/last.ckpt
+scaler_path: ${CHRONOS_SCALER_PATH}
+
+temporal_agg: true
+gpu_id: 0
+episodes: 1
+
+task_config_path: ${CHRONOS_REPRO_ROOT}/configs/eval_task_config.local.yml
+output_root: ${CHRONOS_OUTPUT_ROOT}/phase4_eval_smoke
+ray_tracing_denoiser: none
+pointcloud_sampler: stride
+use_asset_overlay: true

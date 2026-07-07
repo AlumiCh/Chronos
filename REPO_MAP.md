@@ -53,6 +53,10 @@
 | `repro/chronos_rmb/scripts/train_smoke.py` | current | local_overlay | yes | 2026-07-07 | Phase 3 P3-T1 训练 smoke wrapper；复用官方 Chronos Dataset、collate、MambaConfig、LightningModule 和 callback，不修改官方训练脚本 |
 | `repro/chronos_rmb/reports/train_smoke_handoff.md` | current | evidence | yes | 2026-07-07 | Phase 3 训练运行前交接命令、首次失败和 wrapper 修正记录 |
 | `repro/chronos_rmb/reports/train_smoke.md` | current | evidence | yes | 2026-07-07 | Phase 3 P3-T2/P3-T3 训练完成、loss、checkpoint 保存和 checkpoint 加载验证证据 |
+| `repro/chronos_rmb/configs/deploy_policy.local.yml` | current | local_overlay | yes | 2026-07-07 | Phase 4 P4-T1 eval smoke deploy 配置；指向 Phase 3 checkpoint、本地 scaler 和 overlay 输出 |
+| `repro/chronos_rmb/configs/eval_task_config.local.yml` | current | local_overlay | yes | 2026-07-07 | Phase 4 eval task 配置副本；基于 `RMBench/task_config/demo_clean.yml`，关闭 eval video 并使用 overlay 输出 |
+| `repro/chronos_rmb/scripts/eval_smoke.py` | current | local_overlay | yes | 2026-07-07 | Phase 4 eval smoke wrapper；限制 1-5 episode，输出写入 overlay，复用 runtime shim、asset overlay、stride pointcloud sampler 和 denoiser override |
+| `repro/chronos_rmb/reports/eval_smoke.md` | current | evidence | yes | 2026-07-07 | Phase 4 P4-T2/P4-T3 eval smoke 完成记录；1 episode 可跑完并写出 `_result.txt`，结果 `0/1` success |
 | `repro/chronos_rmb/reports/paper_reproduction_scope.md` | current | evidence | yes | 2026-07-07 | RMBench 基准复现目标范围、Table V/Figure 7/Figure 8 目标和当前资源边界 |
 
 ## 目录结构概览

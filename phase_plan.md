@@ -72,9 +72,9 @@
 
 | 任务编号 | 工作内容 | 依赖关系 | 交付文件 | 验收标准 | 是否完成 |
 |---|---|---|---|---|---|
-| P4-T1 | 准备 eval overlay 配置 | P3-T3 | `repro/chronos_rmb/configs/deploy_policy.local.yml` | checkpoint、data、output 路径明确，官方 `deploy_policy.yml` 未被修改 | |
-| P4-T2 | 跑 1-5 个 episode eval 烟测 | P4-T1 | eval 日志、`_result.txt` 或失败日志 | eval 可启动并写出结果，或明确卡在依赖、资产、路径、仿真哪一层 | |
-| P4-T3 | 记录 eval 烟测结论 | P4-T2 | `repro/chronos_rmb/reports/eval_smoke.md` | 有命令、环境、checkpoint、episode 数、输出路径和失败原因 | |
+| P4-T1 | 准备 eval overlay 配置 | P3-T3 | `repro/chronos_rmb/configs/deploy_policy.local.yml` | checkpoint、data、output 路径明确，官方 `deploy_policy.yml` 未被修改 | 2026-07-07 完成 |
+| P4-T2 | 跑 1-5 个 episode eval 烟测 | P4-T1 | eval 日志、`_result.txt` 或失败日志 | eval 可启动并写出结果，或明确卡在依赖、资产、路径、仿真哪一层 | 2026-07-07 完成 |
+| P4-T3 | 记录 eval 烟测结论 | P4-T2 | `repro/chronos_rmb/reports/eval_smoke.md` | 有命令、环境、checkpoint、episode 数、输出路径和失败原因 | 2026-07-07 完成 |
 
 ## Phase 3：Chronos 短训练烟测
 

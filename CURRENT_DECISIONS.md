@@ -46,8 +46,9 @@ Phase 2 本地重采集已补齐 55 个 `cover_blocks demo_clean` episode。全�
 - 训练和评估烟测使用 overlay wrapper。
 - Phase 3 训练烟测应使用本地重采集数据 split，不使用公开 50 条空点云 HDF5。
 - Phase 3 训练运行前入口为 `repro/chronos_rmb/scripts/train_smoke.py`，最小配置为 `repro/chronos_rmb/configs/train_smoke.local.yml`，运行交接命令记录在 `repro/chronos_rmb/reports/train_smoke_handoff.md`。
-- Phase 3 短训练烟测已完成，证据记录在 `repro/chronos_rmb/reports/train_smoke.md`；本地 checkpoint 为 `repro/chronos_rmb/outputs/phase3_train_smoke/checkpoints/cover_blocks/EE_16/last.ckpt`，下一步进入 Phase 4 少量 eval smoke。
-- RMBench 基准复现计划从 Phase 5 开始，先形成 `repro/chronos_rmb/reports/paper_reproduction_scope.md` 和资源门禁矩阵；最终汇报阶段后移到 Phase 10。
+- Phase 3 短训练烟测已完成，证据记录在 `repro/chronos_rmb/reports/train_smoke.md`；本地 checkpoint 为 `repro/chronos_rmb/outputs/phase3_train_smoke/checkpoints/cover_blocks/EE_16/last.ckpt`，已用于 Phase 4 少量 eval smoke。
+- Phase 4 eval smoke 已完成，入口为 `repro/chronos_rmb/scripts/eval_smoke.py`，配置为 `repro/chronos_rmb/configs/deploy_policy.local.yml`；1 episode `cover_blocks` eval 可启动、跑完 1500 step 并写出 `_result.txt`，结果为 `0/1` success、reward `0.0`，证据记录在 `repro/chronos_rmb/reports/eval_smoke.md`。该结果只证明工程闭环，不代表论文数值复现。
+- 下一步进入 Phase 5 RMBench 目标矩阵和复现资源审计，先形成 `repro/chronos_rmb/reports/paper_reproduction_scope.md` 和资源门禁矩阵；最终汇报阶段后移到 Phase 10。
 - 本地重采集入口为 `repro/chronos_rmb/scripts/recollect_cover_blocks_demo_clean.py`，配置为 `repro/chronos_rmb/configs/recollect_demo_clean.local.yml`，默认输出根目录为 `repro/chronos_rmb/outputs/recollected_data`。
 - 本地重采集 wrapper 默认生成本地 asset overlay 到 `repro/chronos_rmb/outputs/asset_overlays/aloha-agilex`，用于修正 `aloha-agilex` Curobo YAML 中的旧绝对路径；不直接改官方 `RMBench/assets/embodiments/aloha-agilex/*.yml`。
 - 本地重采集 wrapper 默认启用 `repro/chronos_rmb/runtime_shims/`，为 Curobo v0.7.8 兼容当前 `warp-lang` 顶层 torch interop API；不改外部 Curobo 源码。
@@ -58,6 +59,7 @@ Phase 2 本地重采集已补齐 55 个 `cover_blocks demo_clean` episode。全�
   - `RMBench/policy/Chronos/train_par_3D_IMLE_EE.py`
   - `RMBench/policy/Chronos/M_dataset_robotwin3D_E.py`
   - `RMBench/policy/Chronos/deploy_policy.yml`
+  - `RMBench/policy/Chronos/deploy_policy.py`
   - `RMBench/task_config/demo_clean.yml`
 - 如需修改配置，复制到 `repro/chronos_rmb/configs/` 后修改副本。
 - 训练输出、eval 输出、checkpoint、日志、大数据放到 `CHRONOS_OUTPUT_ROOT` 或本地数据目录，不提交 Git。
