@@ -62,9 +62,9 @@
 
 | 任务编号 | 工作内容 | 依赖关系 | 交付文件 | 验收标准 | 是否完成 |
 |---|---|---|---|---|---|
-| P5-T1 | 抽取 RMBench 表格、图和指标目标 | P4-T3 | `repro/chronos_rmb/reports/paper_reproduction_scope.md` | 覆盖 RMBench Table V、RMBench qualitative/representation targets、指标定义、trial 数、任务列表和目标结果 | |
-| P5-T2 | 建立 RMBench 公开资源与本地能力差距矩阵 | P5-T1 | `repro/chronos_rmb/reports/paper_reproduction_scope.md` | 区分当前可执行、需重采集、需外部 baseline、reported-only 和 blocked 项 | |
-| P5-T3 | 制定 RMBench 复现预算和执行门禁 | P5-T2 | `repro/chronos_rmb/reports/rmbench_execution_plan.md` | 明确长训练、完整 benchmark、baseline 复现的授权、预计耗时、硬件和停止条件 | |
+| P5-T1 | 抽取 RMBench 表格、图和指标目标 | P4-T3 | `repro/chronos_rmb/reports/paper_reproduction_scope.md` | 覆盖 RMBench Table V、RMBench qualitative/representation targets、指标定义、trial 数、任务列表和目标结果 | 2026-07-08 完成 |
+| P5-T2 | 建立 RMBench 公开资源与本地能力差距矩阵 | P5-T1 | `repro/chronos_rmb/reports/paper_reproduction_scope.md` | 区分当前可执行、需重采集、需外部 baseline、reported-only 和 blocked 项 | 2026-07-08 完成 |
+| P5-T3 | 制定 RMBench 复现预算和执行门禁 | P5-T2 | `repro/chronos_rmb/reports/rmbench_execution_plan.md` | 明确长训练、完整 benchmark、baseline 复现的授权、预计耗时、硬件和停止条件 | 2026-07-08 完成 |
 
 ## Phase 4：本地 checkpoint 的 RMBench eval 烟测
 
