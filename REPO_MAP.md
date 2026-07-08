@@ -26,8 +26,8 @@
 
 | 路径 | doc_status | truth_role | writable | last_verified | notes |
 |---|---|---|---|---|---|
-| `CURRENT_DECISIONS.md` | current | source_of_truth | yes | 2026-07-08 | 当前复现主线和有效决策；Phase 5 已完成，下一步进入 Phase 6 全任务数据/split/scaler 审计 |
-| `phase_plan.md` | current | source_of_truth | yes | 2026-07-08 | 阶段任务状态来源；Phase 5 已完成，Phase 6-10 继续承接 RMBench 基准复现链路 |
+| `CURRENT_DECISIONS.md` | current | source_of_truth | yes | 2026-07-08 | 当前复现主线和有效决策；最新路线为先做 `cover_blocks` 单任务论文级复现，再扩展剩余任务 |
+| `phase_plan.md` | current | source_of_truth | yes | 2026-07-08 | 阶段任务状态来源；Phase 6 改为 `cover_blocks` 优先，Phase 7-8 再做剩余任务数据下载和复现 |
 | `REPO_MAP.md` | current | navigation | yes | 2026-07-08 | 仓库阅读顺序和状态登记 |
 | `.agents/skills/*` | current | local_overlay | yes | 2026-07-06 | 项目级 Codex skills，只安装在本仓库 |
 | `README.md` | current | upstream_reference | no | 2026-07-06 | 官方 release 范围，不记录本地进度 |
@@ -57,8 +57,8 @@
 | `repro/chronos_rmb/configs/eval_task_config.local.yml` | current | local_overlay | yes | 2026-07-07 | Phase 4 eval task 配置副本；基于 `RMBench/task_config/demo_clean.yml`，关闭 eval video 并使用 overlay 输出 |
 | `repro/chronos_rmb/scripts/eval_smoke.py` | current | local_overlay | yes | 2026-07-07 | Phase 4 eval smoke wrapper；限制 1-5 episode，输出写入 overlay，复用 runtime shim、asset overlay、stride pointcloud sampler 和 denoiser override |
 | `repro/chronos_rmb/reports/eval_smoke.md` | current | evidence | yes | 2026-07-07 | Phase 4 P4-T2/P4-T3 eval smoke 完成记录；1 episode 可跑完并写出 `_result.txt`，结果 `0/1` success |
-| `repro/chronos_rmb/reports/paper_reproduction_scope.md` | current | evidence | yes | 2026-07-08 | Phase 5 P5-T1/P5-T2；RMBench Table V、Figure 7/Figure 8、指标、任务列表和资源差距矩阵 |
-| `repro/chronos_rmb/reports/rmbench_execution_plan.md` | current | evidence | yes | 2026-07-08 | Phase 5 P5-T3；长训练、完整 eval、baseline 复现的授权、预算、硬件和停止条件门禁 |
+| `repro/chronos_rmb/reports/paper_reproduction_scope.md` | current | evidence | yes | 2026-07-08 | Phase 5 P5-T1/P5-T2；RMBench Table V、Figure 7/Figure 8、指标、任务列表和资源差距矩阵；后续路线已同步为 `cover_blocks` 优先 |
+| `repro/chronos_rmb/reports/rmbench_execution_plan.md` | current | evidence | yes | 2026-07-08 | Phase 5 P5-T3；长训练、完整 eval、baseline 复现的授权、预算、硬件和停止条件门禁；后续路线已同步为 `cover_blocks` 优先 |
 
 ## 目录结构概览
 

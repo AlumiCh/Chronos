@@ -5,8 +5,8 @@
 ## 当前有效主线
 
 - 长期目标：聚焦 RMBench 基准下复现 Chronos 论文结果，覆盖 RMBench 全任务数据、Chronos 训练/eval、RMBench baseline 对照、结果表格重建和差距分析；最终汇报后移到 RMBench 基准复现链路之后。
-- 近期目标：先完成官方当前公开代码的 `RMBench cover_blocks demo_clean` 数据、scaler、短训练、少量评估闭环，再扩展到 RMBench 全任务和论文级 eval。
-- 工程优先级：已补齐可被官方 3D collate 消费的 55 条本地重采集数据，并确认训练入口、checkpoint、评估入口可闭环；Phase 5 已建立 RMBench 目标矩阵、资源差距和执行门禁，下一步按 `phase_plan.md` Phase 6 审计 7 个 RMBench memory-dependent tasks 的数据、split 和 scaler。
+- 近期目标：先把官方当前公开代码下的 `RMBench cover_blocks demo_clean` 从数据、scaler、短训练、少量评估闭环推进到单任务论文级训练和 100-trial eval；完成或明确阻断后，再做剩余 RMBench 任务的数据下载、split/scaler 和复现。
+- 工程优先级：已补齐可被官方 3D collate 消费的 55 条本地重采集 `cover_blocks` 数据，并确认训练入口、checkpoint、评估入口可闭环；Phase 5 已建立 RMBench 目标矩阵、资源差距和执行门禁，下一步按 `phase_plan.md` Phase 6 先推进 `cover_blocks` 单任务论文级复现，不立即展开全任务复现。
 - 当前仓库公开范围：RMBench 版 Chronos policy、3D point-cloud policy、Mamba 历史编码、IMLE coarse prior、second-order acceleration refinement、RMBench training/eval entrypoints。
 
 ## 当前不做
@@ -48,7 +48,7 @@ Phase 2 本地重采集已补齐 55 个 `cover_blocks demo_clean` episode。全�
 - Phase 3 训练运行前入口为 `repro/chronos_rmb/scripts/train_smoke.py`，最小配置为 `repro/chronos_rmb/configs/train_smoke.local.yml`，运行交接命令记录在 `repro/chronos_rmb/reports/train_smoke_handoff.md`。
 - Phase 3 短训练烟测已完成，证据记录在 `repro/chronos_rmb/reports/train_smoke.md`；本地 checkpoint 为 `repro/chronos_rmb/outputs/phase3_train_smoke/checkpoints/cover_blocks/EE_16/last.ckpt`，已用于 Phase 4 少量 eval smoke。
 - Phase 4 eval smoke 已完成，入口为 `repro/chronos_rmb/scripts/eval_smoke.py`，配置为 `repro/chronos_rmb/configs/deploy_policy.local.yml`；1 episode `cover_blocks` eval 可启动、跑完 1500 step 并写出 `_result.txt`，结果为 `0/1` success、reward `0.0`，证据记录在 `repro/chronos_rmb/reports/eval_smoke.md`。该结果只证明工程闭环，不代表论文数值复现。
-- Phase 5 RMBench 目标矩阵和复现资源审计已完成，交付为 `repro/chronos_rmb/reports/paper_reproduction_scope.md` 和 `repro/chronos_rmb/reports/rmbench_execution_plan.md`；下一步进入 Phase 6 全任务数据、split 和 scaler 审计。最终汇报阶段后移到 Phase 10。
+- Phase 5 RMBench 目标矩阵和复现资源审计已完成，交付为 `repro/chronos_rmb/reports/paper_reproduction_scope.md` 和 `repro/chronos_rmb/reports/rmbench_execution_plan.md`；最新路线改为 Phase 6 先做 `cover_blocks` 单任务论文级复现，Phase 7-8 再做剩余任务的数据下载、split/scaler 和复现。最终汇报阶段后移到 Phase 10。
 - 本地重采集入口为 `repro/chronos_rmb/scripts/recollect_cover_blocks_demo_clean.py`，配置为 `repro/chronos_rmb/configs/recollect_demo_clean.local.yml`，默认输出根目录为 `repro/chronos_rmb/outputs/recollected_data`。
 - 本地重采集 wrapper 默认生成本地 asset overlay 到 `repro/chronos_rmb/outputs/asset_overlays/aloha-agilex`，用于修正 `aloha-agilex` Curobo YAML 中的旧绝对路径；不直接改官方 `RMBench/assets/embodiments/aloha-agilex/*.yml`。
 - 本地重采集 wrapper 默认启用 `repro/chronos_rmb/runtime_shims/`，为 Curobo v0.7.8 兼容当前 `warp-lang` 顶层 torch interop API；不改外部 Curobo 源码。

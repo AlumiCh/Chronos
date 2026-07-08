@@ -27,9 +27,9 @@
 |---|---|
 | 输入 | 本地 P0-P4 已有 `cover_blocks demo_clean` 数据、scaler、短训练 checkpoint、1 episode eval smoke；其余 Table V 任务数据未在本阶段逐项做 HDF5/pointcloud 审计 |
 | 处理流程 | Phase 5 只做目标抽取、资源差距分类和执行门禁；不启动长训练、100-trial eval、baseline 训练或真实机器人采集 |
-| 状态变化 | 本文形成后，Phase 5 可进入完成状态；下一阶段应是 Phase 6 全任务数据/split/scaler 审计 |
+| 状态变化 | 本文形成后，Phase 5 可进入完成状态；2026-07-08 路线更新为 Phase 6 先做 `cover_blocks` 单任务论文级复现，Phase 7-8 再做剩余任务数据下载和复现 |
 | 输出 | 本文覆盖 `P5-T1` 和 `P5-T2`；`repro/chronos_rmb/reports/rmbench_execution_plan.md` 覆盖 `P5-T3` |
-| 上下游影响 | Phase 6 使用本文任务矩阵做数据审计；Phase 7 使用本文目标表做 Chronos 训练/eval；Phase 8 处理 baseline；Phase 9/10 再做表格重建和汇报 |
+| 上下游影响 | Phase 6 使用本文目标表先复现 `cover_blocks`；Phase 7-8 再处理剩余 6 个任务的数据下载、split/scaler、训练/eval；Phase 9/10 再做 baseline、表格重建、声明和汇报 |
 
 ## RMBench Table V 目标矩阵
 
@@ -61,26 +61,26 @@ Chronos 论文 Table V 的 RMBench 设置为 7 个 memory-dependent tasks、每�
 
 | Task | 论文目标 | 当前本地可执行状态 | 数据 / scaler 状态 | 分类 | 下一步 |
 |---|---|---|---|---|---|
-| Rearrange Blocks | Chronos 98%，100 trials | 未做本地 train/eval smoke | 未审计 HDF5、pointcloud、split、scaler | 需 Phase 6 审计；可能需下载或重采集 | P6-T1/P6-T2 |
-| Put Back Block | Chronos 98%，100 trials | 未做本地 train/eval smoke | 未审计 HDF5、pointcloud、split、scaler | 需 Phase 6 审计；可能需下载或重采集 | P6-T1/P6-T2 |
-| Swap Blocks | Chronos 99%，100 trials | 未做本地 train/eval smoke | 未审计 HDF5、pointcloud、split、scaler | 需 Phase 6 审计；可能需下载或重采集 | P6-T1/P6-T2 |
-| Swap T | Chronos 93%，100 trials | 未做本地 train/eval smoke | 未审计 HDF5、pointcloud、split、scaler | 需 Phase 6 审计；可能需下载或重采集 | P6-T1/P6-T2 |
-| Battery Try | Chronos 29%，100 trials | 未做本地 train/eval smoke | 未审计 HDF5、pointcloud、split、scaler | 需 Phase 6 审计；物理接触失败风险高 | P6-T1/P6-T2 |
-| Cover Blocks | Chronos 96%，100 trials | 已完成数据、scaler、1 epoch 短训练和 1 episode eval smoke | 本地 55 条重采集、50/5 split、pointcloud `[L, 1024, 6]`、scaler 已验证 | 当前可执行 smoke；论文级训练/eval 仍需授权 | P7-T2/P7-T3 |
-| Press Button | Chronos 2%，100 trials | 未做本地 train/eval smoke | 未审计 HDF5、pointcloud、split、scaler | 需 Phase 6 审计；可能需 digit/OCR 能力诊断 | P6-T1/P6-T2 |
+| Rearrange Blocks | Chronos 98%，100 trials | 未做本地 train/eval smoke | 未审计 HDF5、pointcloud、split、scaler | 后置到剩余任务阶段；可能需下载或重采集 | P7-T1/P7-T2 |
+| Put Back Block | Chronos 98%，100 trials | 未做本地 train/eval smoke | 未审计 HDF5、pointcloud、split、scaler | 后置到剩余任务阶段；可能需下载或重采集 | P7-T1/P7-T2 |
+| Swap Blocks | Chronos 99%，100 trials | 未做本地 train/eval smoke | 未审计 HDF5、pointcloud、split、scaler | 后置到剩余任务阶段；可能需下载或重采集 | P7-T1/P7-T2 |
+| Swap T | Chronos 93%，100 trials | 未做本地 train/eval smoke | 未审计 HDF5、pointcloud、split、scaler | 后置到剩余任务阶段；可能需下载或重采集 | P7-T1/P7-T2 |
+| Battery Try | Chronos 29%，100 trials | 未做本地 train/eval smoke | 未审计 HDF5、pointcloud、split、scaler | 后置到剩余任务阶段；物理接触失败风险高 | P7-T1/P7-T2 |
+| Cover Blocks | Chronos 96%，100 trials | 已完成数据、scaler、1 epoch 短训练和 1 episode eval smoke | 本地 55 条重采集、50/5 split、pointcloud `[L, 1024, 6]`、scaler 已验证 | 当前优先推进到单任务论文级训练/eval；长训练和 100-trial eval 仍需授权 | P6-T1/P6-T4 |
+| Press Button | Chronos 2%，100 trials | 未做本地 train/eval smoke | 未审计 HDF5、pointcloud、split、scaler | 后置到剩余任务阶段；可能需 digit/OCR 能力诊断 | P7-T1/P7-T2 |
 
 ## 资源类型分类
 
 | 项 | 当前分类 | 判断依据 | 后续条件 |
 |---|---|---|---|
-| Chronos `cover_blocks` smoke | 当前可执行 | P2-P4 本地报告已有数据、scaler、checkpoint 和 1 episode eval 证据 | 不能上升为论文级数值；需 P7 长训练和 100 trials |
-| Chronos 其余 6 个 RMBench tasks | 需 Phase 6 审计 | 论文目标已明确，但本阶段未验证本地数据、split、pointcloud、scaler | 数据通过后才能进入 wrapper 参数化和训练 |
-| 公开 HDF5 数据 | 需下载/审计或重采集 | 官方下载 pattern 覆盖 `data/*/demo_clean/**`，但本地只验证过 `cover_blocks` 重采集数据 | P6-T1 给出每任务 episode 数、pointcloud shape 和 schema |
-| scaler | 需逐任务生成/验证 | 当前只有 `cover_blocks` scaler 经过训练路径验证 | P6-T3 逐任务生成/验证 |
-| DP / ACT | 需外部 baseline 或 reported-only | RMBench README 指向外部 policy 文档；本阶段不复现 baseline | Phase 8 决定本地复现或 reported-only |
-| pi0.5 / X-VLA / Mem-0 | 需外部 baseline / reported-only | Table V 说明 baseline 多数为 officially reported results；当前仓库未提供完整复现闭环证据 | Phase 8 核对代码、checkpoint、参数量和可复现性 |
-| Figure 7 rollout | blocked by P7 | 需要每任务训练/eval 输出 | P7 后生成或索引 |
-| Figure 8 representation | blocked by feature dump | 需要中间 state token / historical context，可视化 wrapper 未实现 | P7 checkpoint 后再设计最小 overlay hook |
+| Chronos `cover_blocks` smoke | 当前可执行 | P2-P4 本地报告已有数据、scaler、checkpoint 和 1 episode eval 证据 | 不能上升为论文级数值；Phase 6 先做长训练和 100 trials |
+| Chronos 其余 6 个 RMBench tasks | 后置到剩余任务阶段 | 论文目标已明确，但本阶段未验证本地数据、split、pointcloud、scaler | `cover_blocks` 完成或明确阻断后，在 Phase 7-8 下载数据并复现 |
+| 公开 HDF5 数据 | 需下载/审计或重采集 | 官方下载 pattern 覆盖 `data/*/demo_clean/**`，但本地只验证过 `cover_blocks` 重采集数据 | P7-T1 给出剩余任务 episode 数、pointcloud shape 和 schema |
+| scaler | 需逐任务生成/验证 | 当前只有 `cover_blocks` scaler 经过训练路径验证 | `cover_blocks` 继续使用当前 scaler；剩余任务在 P7-T3 逐任务生成/验证 |
+| DP / ACT | 需外部 baseline 或 reported-only | RMBench README 指向外部 policy 文档；本阶段不复现 baseline | Phase 9 决定本地复现或 reported-only |
+| pi0.5 / X-VLA / Mem-0 | 需外部 baseline / reported-only | Table V 说明 baseline 多数为 officially reported results；当前仓库未提供完整复现闭环证据 | Phase 9 核对代码、checkpoint、参数量和可复现性 |
+| Figure 7 rollout | blocked by Phase 8 | 需要每任务训练/eval 输出 | Phase 8 后生成或索引 |
+| Figure 8 representation | blocked by feature dump | 需要中间 state token / historical context，可视化 wrapper 未实现 | 有 `cover_blocks`/剩余任务 checkpoint 后再设计最小 overlay hook |
 
 ## 明确未验证 / 假设
 

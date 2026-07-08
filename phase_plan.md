@@ -10,51 +10,53 @@
 
 | 任务编号 | 工作内容 | 依赖关系 | 交付文件 | 验收标准 | 是否完成 |
 |---|---|---|---|---|---|
-| P10-T1 | 汇总 RMBench 基准复现实验流水账和证据索引 | P9-T3 | `repro/chronos_rmb/reports/repro_record.md` | 有 RMBench 目标矩阵、commit、环境、数据、命令、训练、checkpoint、eval、baseline、阻断原因和证据路径 | |
+| P10-T1 | 汇总 RMBench 基准复现实验流水账和证据索引 | P9-T4 | `repro/chronos_rmb/reports/repro_record.md` | 有 RMBench 目标矩阵、commit、环境、数据、命令、训练、checkpoint、eval、baseline、阻断原因和证据路径 | |
 | P10-T2 | 整理学长/汇报版本 | P10-T1 | `repro/chronos_rmb/reports/supervisor_report.md` | 能说明 RMBench 已跑通内容、未跑通原因、风险和下一步 | |
 | P10-T3 | 回填最终阶段状态和有效决策 | P10-T2 | `phase_plan.md`、`CURRENT_DECISIONS.md`、`REPO_MAP.md` | 阶段状态、当前决策、仓库地图与实际证据一致 | |
 
-## Phase 9：RMBench 表格重建、误差分析和复现声明门禁
+## Phase 9：RMBench 表格重建、baseline、误差分析和复现声明门禁
 
-目标：把各阶段结果重建成 RMBench 基准表格/图示，对照论文中 RMBench 目标做差距分析，并给出可声明的复现范围。
-
-| 任务编号 | 工作内容 | 依赖关系 | 交付文件 | 验收标准 | 是否完成 |
-|---|---|---|---|---|---|
-| P9-T1 | 重建 RMBench 结果矩阵 | P7-T4、P8-T3 | `repro/chronos_rmb/reports/rmbench_results_matrix.md` | 覆盖 7 个 RMBench memory-dependent tasks、本地 Chronos、可复现 baseline、reported-only baseline、官方目标和证据路径 | |
-| P9-T2 | 做 RMBench 差距和失败原因分析 | P9-T1 | `repro/chronos_rmb/reports/rmbench_discrepancy_analysis.md` | 按数据缺口、配置缺口、训练预算、eval 方差、实现差异、reported-only baseline 分类 | |
-| P9-T3 | 确认 RMBench 复现声明边界 | P9-T2 | `repro/chronos_rmb/reports/rmbench_reproducibility_claims.md` | 明确哪些 RMBench 结果已复现、哪些只是 smoke、哪些 reported-only、哪些未复现 | |
-
-## Phase 8：RMBench baseline、对比方法和消融复现
-
-目标：面向 RMBench 基准结果，复核 baseline 结果来源，尽量复现可运行 baselines，并记录 reported-only 项。
+目标：在 `cover_blocks` 和剩余 RMBench 任务完成或明确阻断后，重建 RMBench 结果矩阵，处理 baseline/reported-only 边界，做差距分析并给出可声明的复现范围。
 
 | 任务编号 | 工作内容 | 依赖关系 | 交付文件 | 验收标准 | 是否完成 |
 |---|---|---|---|---|---|
-| P8-T1 | 建立 RMBench baseline/参数量目标表 | P5-T1 | `repro/chronos_rmb/reports/rmbench_baseline_scope.md` | 覆盖 DP、ACT、pi0.5、X-VLA、Mem-0、Chronos 的来源、参数量、代码状态和是否可本地复现 | |
-| P8-T2 | 准备可运行 baselines 的 overlay 路线 | P8-T1 | `repro/chronos_rmb/reports/rmbench_baseline_plan.md` | 不改官方 baseline 原件；明确数据、checkpoint、eval 命令、输出路径和 expected metrics | |
-| P8-T3 | 运行可复现 baseline/eval 或记录 reported-only | P8-T2、P7-T3 | `repro/chronos_rmb/reports/rmbench_baseline_results.md` | 每个方法有本地结果或 reported-only 证据；不得把 reported-only 当成本地复现 | |
+| P9-T1 | 建立 RMBench baseline/参数量目标表 | P5-T1、P8-T4 | `repro/chronos_rmb/reports/rmbench_baseline_scope.md` | 覆盖 DP、ACT、pi0.5、X-VLA、Mem-0、Chronos 的来源、参数量、代码状态和是否可本地复现；不得把 reported-only 当成本地复现 | |
+| P9-T2 | 重建 RMBench 结果矩阵和 Table V | P8-T4、P9-T1 | `repro/chronos_rmb/reports/rmbench_results_matrix.md`、`repro/chronos_rmb/reports/rmbench_table_v.md` | 覆盖 `cover_blocks`、剩余 6 个 RMBench tasks、本地 Chronos、可复现 baseline、reported-only baseline、官方目标和证据路径 | |
+| P9-T3 | 做 RMBench 差距和失败原因分析 | P9-T2 | `repro/chronos_rmb/reports/rmbench_discrepancy_analysis.md` | 按数据缺口、配置缺口、训练预算、eval 方差、实现差异、reported-only baseline 分类 | |
+| P9-T4 | 确认 RMBench 复现声明边界 | P9-T3 | `repro/chronos_rmb/reports/rmbench_reproducibility_claims.md` | 明确哪些 RMBench 结果已复现、哪些只是 smoke、哪些 reported-only、哪些未复现 | |
 
-## Phase 7：RMBench 全任务 Chronos 训练和评估复现
+## Phase 8：剩余 RMBench 任务 Chronos 训练和评估复现
 
-目标：把当前 `cover_blocks` smoke 扩展到论文 Table V 的 7 个 RMBench memory-dependent tasks，并产出可聚合成功率。
-
-| 任务编号 | 工作内容 | 依赖关系 | 交付文件 | 验收标准 | 是否完成 |
-|---|---|---|---|---|---|
-| P7-T1 | 参数化 Chronos 全任务训练/eval wrapper | P6-T4 | `repro/chronos_rmb/scripts/`、`repro/chronos_rmb/configs/` | `task_name`、data/scaler/checkpoint/log/eval output 可由 overlay 控制，官方 Chronos 代码未被修改 | |
-| P7-T2 | 训练 Table V 的 7 个 RMBench tasks | P7-T1 | `repro/chronos_rmb/outputs/` 下 per-task checkpoint/log | 每个任务有训练日志、loss、checkpoint；长训练需用户明确授权并记录资源消耗 | |
-| P7-T3 | 每任务跑论文级 eval trials | P7-T2 | per-task eval 日志和 `_result.txt` | 每个任务按论文目标完成 100 evaluation trials，或明确失败/资源不足/配置缺失原因 | |
-| P7-T4 | 汇总 RMBench Table V | P7-T3 | `repro/chronos_rmb/reports/rmbench_table_v.md` | 生成 7 任务成功率、macro average、论文目标对照和日志/checkpoint 索引 | |
-
-## Phase 6：RMBench 全任务数据、split 和 scaler 就绪
-
-目标：为论文 Table V 的 7 个 RMBench memory-dependent tasks 建立可训练、可评估的数据和 scaler 基线。
+目标：在 `cover_blocks` 单任务论文级复现完成或明确阻断后，再把路线扩展到 Table V 其余 6 个 RMBench memory-dependent tasks，并产出可聚合成功率。
 
 | 任务编号 | 工作内容 | 依赖关系 | 交付文件 | 验收标准 | 是否完成 |
 |---|---|---|---|---|---|
-| P6-T1 | 审计 RMBench Table V 任务数据可用性 | P5-T2 | `repro/chronos_rmb/reports/rmbench_full_data_audit.md` | 覆盖 `rearrange_blocks`、`put_back_block`、`swap_blocks`、`swap_T`、`battery_try`、`cover_blocks`、`press_button` 的数据/点云/episode 数 | |
-| P6-T2 | 为全任务准备 split 或重采集计划 | P6-T1 | per-task data manifest / recollection plan | 每任务明确 download、recollect 或 blocked 路线；生成物不提交 Git | |
-| P6-T3 | 为全任务生成/验证 scaler 和 Dataset/collate | P6-T2 | per-task scaler、`repro/chronos_rmb/reports/rmbench_full_data_smoke.md` | 每任务 Dataset 和 collate 可消费 `[L, N, 6]` 点云，scaler 与训练路径一致 | |
-| P6-T4 | 固化全任务数据路径索引 | P6-T3 | `repro/chronos_rmb/configs/rmbench_full_data_paths.env`、manifest | 所有 per-task train/test/scaler 路径可由 overlay 引用 | |
+| P8-T1 | 参数化剩余 6 任务 Chronos 训练/eval wrapper | P7-T4 | `repro/chronos_rmb/scripts/`、`repro/chronos_rmb/configs/` | `task_name`、data/scaler/checkpoint/log/eval output 可由 overlay 控制，官方 Chronos 代码未被修改 | |
+| P8-T2 | 训练剩余 6 个 Table V tasks | P8-T1 | `repro/chronos_rmb/outputs/` 下 per-task checkpoint/log | 每个任务有训练日志、loss、checkpoint；长训练需用户明确授权并记录资源消耗 | |
+| P8-T3 | 剩余 6 任务跑论文级 eval trials | P8-T2 | per-task eval 日志和 `_result.txt` | 每个任务按论文目标完成 100 evaluation trials，或明确失败/资源不足/配置缺失原因 | |
+| P8-T4 | 汇总剩余 6 任务 Chronos 结果 | P8-T3 | `repro/chronos_rmb/reports/rmbench_remaining_tasks_results.md` | 生成剩余 6 任务成功率、日志/checkpoint/result 索引，并与 `cover_blocks` 结果可合并 | |
+
+## Phase 7：剩余 RMBench 任务数据下载、split 和 scaler 就绪
+
+目标：在 `cover_blocks` 单任务论文级复现完成或明确阻断后，再为 Table V 其余 6 个 RMBench memory-dependent tasks 建立可训练、可评估的数据和 scaler 基线。
+
+| 任务编号 | 工作内容 | 依赖关系 | 交付文件 | 验收标准 | 是否完成 |
+|---|---|---|---|---|---|
+| P7-T1 | 审计并下载剩余 6 任务公开 `demo_clean` 数据 | P6-T4 | `repro/chronos_rmb/reports/rmbench_remaining_data_audit.md` | 覆盖 `rearrange_blocks`、`put_back_block`、`swap_blocks`、`swap_T`、`battery_try`、`press_button` 的下载状态、episode 数和 HDF5 schema；生成物不提交 Git | |
+| P7-T2 | 为剩余 6 任务准备 split 或重采集计划 | P7-T1 | per-task data manifest / recollection plan | 每任务明确 public-download、local-recollect 或 blocked 路线；不在未验证 pointcloud 前进入训练 | |
+| P7-T3 | 为剩余 6 任务生成/验证 scaler 和 Dataset/collate | P7-T2 | per-task scaler、`repro/chronos_rmb/reports/rmbench_remaining_data_smoke.md` | 每任务 Dataset 和 collate 可消费 `[L, N, 6]` 点云，scaler 与训练路径一致 | |
+| P7-T4 | 固化剩余 6 任务数据路径索引 | P7-T3 | `repro/chronos_rmb/configs/rmbench_remaining_data_paths.env`、manifest | 所有 remaining-task train/test/scaler 路径可由 overlay 引用 | |
+
+## Phase 6：`cover_blocks` 单任务论文级复现
+
+目标：先把当前已跑通 smoke 的 `cover_blocks demo_clean` 推进到可报告的单任务论文级复现，确认数据、scaler、长训练、checkpoint 和 100-trial eval 链路，再扩展到剩余 RMBench 任务。
+
+| 任务编号 | 工作内容 | 依赖关系 | 交付文件 | 验收标准 | 是否完成 |
+|---|---|---|---|---|---|
+| P6-T1 | 固化 `cover_blocks` 论文级训练/eval 配置和预算门禁 | P5-T3 | `repro/chronos_rmb/reports/cover_blocks_repro_plan.md`、`repro/chronos_rmb/configs/` | 明确数据、scaler、训练时长授权、checkpoint、100-trial eval、停止条件和输出路径；官方代码未被修改 | |
+| P6-T2 | 运行 `cover_blocks` 论文级 Chronos 训练 | P6-T1 | `repro/chronos_rmb/outputs/` 下 `cover_blocks` checkpoint/log | 有训练日志、loss、checkpoint；长训练必须由用户明确授权并记录资源消耗 | |
+| P6-T3 | 运行 `cover_blocks` 100-trial eval | P6-T2 | eval 日志、`_result.txt`、失败诊断 | 按论文目标完成 100 evaluation trials，或明确失败/资源不足/配置缺失原因 | |
+| P6-T4 | 汇总 `cover_blocks` 单任务复现结论 | P6-T3 | `repro/chronos_rmb/reports/cover_blocks_repro_result.md` | 有命令、commit、数据、scaler、checkpoint、eval 结果、与 Table V `96%` 目标对照和是否进入剩余任务阶段的结论 | |
 
 ## Phase 5：RMBench 目标矩阵和复现资源审计
 
